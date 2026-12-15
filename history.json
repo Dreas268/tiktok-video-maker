@@ -66,7 +66,21 @@
   "What animal is featured on the Ferrari logo?",
   "Which hypercar broke the 300 mph barrier in 2019?",
   "What layout does a standard Lamborghini Aventador use?",
-  "Which company built the legendary F1 supercar in the 90s?"
+  "Which company built the legendary F1 supercar in the 90s?",
+  "Who invented the practical incandescent light bulb?",
+  "In which century was the World Wide Web invented?",
+  "What material did Johannes Gutenberg use for moveable type?",
+  "Who is credited with inventing the first mechanical computer?",
+  "Which planet is closest to the Sun?",
+  "Which planet is known as the Red Planet?",
+  "What is the largest planet in our solar system?",
+  "Which planet has the most prominent ring system?",
+  "Which planet rotates on its side?",
+  "In which city is the Eiffel Tower located?",
+  "Which country is home to the ancient ruins of Machu Picchu?",
+  "The Colosseum is located in which European capital?",
+  "On which island is the Statue of Liberty located?",
+  "The Taj Mahal was built primarily as what type of structure?"
  ],
  "topics": [
   "Minecraft",
@@ -82,6 +96,9 @@
   "Netflix hit shows",
   "Geography myths most people believe",
   "World's tallest, biggest and fastest things",
-  "Cars and supercars"
+  "Cars and supercars",
+  "Inventions that changed the world",
+  "Space and the planets",
+  "Famous landmarks"
  ]
 }
