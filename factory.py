@@ -189,9 +189,15 @@ def write_quiz(topic, history):
         "questions": questions, "narrator": random.choice(["male", "female"]),
         "theme": random.choice(THEMES), "outro_text": "Comment your score",
         "outro_voice": "How many did you get? Comment your score!",
-        "caption": (quiz.get("caption") or "How many did you get?")[:110],
+        "caption": plain(quiz.get("caption") or "How many did you get?")[:110],
         "hashtags": fix_hashtags(quiz.get("hashtags") or "#quiz #trivia"),
     }
+
+
+def plain(text):
+    """Keep captions to plain letters so they never turn into weird symbols on phones."""
+    text = text.replace("\u2019", "'").replace("\u2018", "'").replace("\u201c", '"').replace("\u201d", '"').replace("\u2014", "-")
+    return re.sub(r"\s+", " ", re.sub(r"[^\x20-\x7E]", "", text)).strip()
 
 
 def fix_hashtags(tags):
@@ -216,8 +222,8 @@ def render_job(job, name):
     path = os.path.join(OUT, name + ".mp4")
     Q.render_quiz(job, path)
     with open(os.path.join(OUT, name + ".txt"), "w", encoding="utf-8") as f:
-        f.write(f"{job.get('caption', 'How many did you get?')}\n\n{fix_hashtags(job.get('hashtags', ''))}\n\n"
-                "Answers:\n" + "\n".join(f"{i + 1}. {q['options'][q['answer']]}" for i, q in enumerate(job["questions"])))
+        f.write(f"{plain(job.get('caption', 'How many did you get?'))}\n\n{fix_hashtags(job.get('hashtags', ''))}\n\n"
+                "Answers:\n" + "\n".join(f"{i + 1}. {plain(q['options'][q['answer']])}" for i, q in enumerate(job["questions"])))
     log("made", path)
 
 
