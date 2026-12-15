@@ -155,7 +155,7 @@ def make_voice(text, narrator, wav_path):
             words, dur = (tts_kokoro if eng == "kokoro" else tts_edge)(text, narrator, wav_path)
             if words:
                 return fill_missing_times(words, dur), dur
-        except Exception as ex:  # noqa
+        except (Exception, SystemExit) as ex:  # noqa  (kokoro can call sys.exit on a failed download)
             log("voice engine", eng, "failed:", repr(ex)[:300])
     # last resort / test mode: silent track with estimated timing
     words = [[w, None, None] for w in words_from_text(text)]

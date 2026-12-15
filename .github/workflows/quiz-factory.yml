@@ -43,6 +43,8 @@ jobs:
           sudo apt-get install -y -qq ffmpeg espeak-ng > /dev/null
           pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
           pip install --quiet -r requirements.txt
+          # small English language file the Kokoro voice needs (retry, GitHub downloads can blip)
+          for i in 1 2 3; do pip install --quiet https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl && break; sleep 10; done || true
 
       - name: Keep voice model between runs
         uses: actions/cache@v4
