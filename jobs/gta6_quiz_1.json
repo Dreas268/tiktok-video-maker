@@ -1,0 +1,70 @@
+{
+ "type": "quiz",
+ "id": "gta6-1",
+ "topic": "GTA VI",
+ "theme": "neon",
+ "narrator": "male",
+ "hook_text": "Only real GTA 6 fans get 5/5",
+ "intro_voice": "Only real GTA 6 fans get all five. Keep score!",
+ "questions": [
+  {
+   "q": "When did GTA 6 finally come out?",
+   "options": [
+    "May 26, 2026",
+    "November 19, 2026",
+    "October 25, 2026",
+    "December 4, 2026"
+   ],
+   "answer": 1,
+   "fact": "It got delayed twice before launch."
+  },
+  {
+   "q": "What is Lucia's last name?",
+   "options": [
+    "Caminos",
+    "Duval",
+    "Vercetti",
+    "Hampton"
+   ],
+   "answer": 0,
+   "fact": "Jason's last name is Duval."
+  },
+  {
+   "q": "GTA 6 is set in which fictional state?",
+   "options": [
+    "San Andreas",
+    "Liberty",
+    "Leonida",
+    "Vice State"
+   ],
+   "answer": 2,
+   "fact": "Vice City is its biggest city."
+  },
+  {
+   "q": "Where was Lucia before she teamed up with Jason?",
+   "options": [
+    "In the hospital",
+    "In prison",
+    "In the army",
+    "In another country"
+   ],
+   "answer": 1,
+   "fact": "She got locked up fighting for her family."
+  },
+  {
+   "q": "How much did GTA 6 make on its first day?",
+   "options": [
+    "$800 million",
+    "$1.5 billion",
+    "$3.79 billion",
+    "$10 billion"
+   ],
+   "answer": 2,
+   "fact": "GTA 5 made $800 million on day one."
+  }
+ ],
+ "outro_text": "Comment your score",
+ "outro_voice": "How many did you get? Comment your score!",
+ "caption": "Be honest, how many did you get? GTA 6 fans only",
+ "hashtags": "#gta6 #gtavi #quiz #gaming #fyp"
+}

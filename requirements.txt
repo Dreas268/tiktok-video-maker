@@ -1,0 +1,6 @@
+kokoro>=0.9.4
+soundfile
+edge-tts>=7.0
+opencv-python-headless
+pillow
+numpy

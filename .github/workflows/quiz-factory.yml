@@ -1,0 +1,84 @@
+name: Quiz factory
+
+# Runs by itself twice a day and makes new quiz videos.
+# You can also start it by hand: Actions tab -> Quiz factory -> Run workflow.
+on:
+  schedule:
+    - cron: "7 13 * * *"    # 9:07 am Antigua time
+    - cron: "7 23 * * *"    # 7:07 pm Antigua time
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Make one quiz about this topic (leave empty for random topics)"
+        required: false
+        default: ""
+      job_file:
+        description: "Or render a ready-made quiz file, e.g. jobs/gta6_quiz_1.json"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: quiz-factory
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install video tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng > /dev/null
+          pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet -r requirements.txt
+
+      - name: Keep voice model between runs
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-kokoro-v1
+
+      - name: Write quizzes and make videos
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          QUIZZES_PER_RUN: ${{ vars.QUIZZES_PER_RUN || '3' }}
+          VOICE_ENGINE: ${{ vars.VOICE_ENGINE || 'kokoro' }}
+          TOPIC: ${{ github.event.inputs.topic }}
+          JOB_FILE: ${{ github.event.inputs.job_file }}
+        run: |
+          if [ -n "$JOB_FILE" ]; then
+            python factory.py --job "$JOB_FILE"
+          elif [ -n "$TOPIC" ]; then
+            python factory.py --topic "$TOPIC"
+          else
+            python factory.py
+          fi
+
+      - name: Put the videos on today's download page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="videos-$(TZ=America/Antigua date +%Y-%m-%d)"
+          gh release view "$TAG" > /dev/null 2>&1 || \
+            gh release create "$TAG" --title "Videos for $(TZ=America/Antigua date '+%B %d, %Y')" \
+              --notes "Download each .mp4 and post it. The .txt file with the same name has the caption, hashtags and answers."
+          gh release upload "$TAG" out/* --clobber
+
+      - name: Remember which questions were used
+        run: |
+          git config user.name "quiz-factory"
+          git config user.email "quiz-factory@users.noreply.github.com"
+          git add history.json
+          git diff --cached --quiet || (git commit -m "Update quiz history" && git push)
