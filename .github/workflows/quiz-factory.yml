@@ -12,6 +12,10 @@ on:
         description: "Make one quiz about this topic (leave empty for random topics)"
         required: false
         default: ""
+      count:
+        description: "How many quizzes to make (random topics)"
+        required: false
+        default: ""
       job_file:
         description: "Or render a ready-made quiz file, e.g. jobs/gta6_quiz_1.json"
         required: false
@@ -27,7 +31,7 @@ concurrency:
 jobs:
   make:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -55,7 +59,7 @@ jobs:
       - name: Write quizzes and make videos
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          QUIZZES_PER_RUN: ${{ vars.QUIZZES_PER_RUN || '3' }}
+          QUIZZES_PER_RUN: ${{ github.event.inputs.count || vars.QUIZZES_PER_RUN || '3' }}
           VOICE_ENGINE: ${{ vars.VOICE_ENGINE || 'kokoro' }}
           TOPIC: ${{ github.event.inputs.topic }}
           JOB_FILE: ${{ github.event.inputs.job_file }}
