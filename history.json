@@ -80,7 +80,22 @@
   "Which country is home to the ancient ruins of Machu Picchu?",
   "The Colosseum is located in which European capital?",
   "On which island is the Statue of Liberty located?",
-  "The Taj Mahal was built primarily as what type of structure?"
+  "The Taj Mahal was built primarily as what type of structure?",
+  "Which dinosaur had three prominent horns on its face?",
+  "What massive predatory dinosaur had tiny two-fingered arms?",
+  "Which dinosaur is famous for the bony plates along its back?",
+  "Which of these dinosaurs was actually the size of a chicken?",
+  "Which dinosaur had a massive cranial crest with sound tubes?",
+  "Which starter Pokemon is a Grass type?",
+  "What is the evolution of Pikachu?",
+  "Which Pokemon is known as the Genetic Pokemon?",
+  "In which region does Generation 1 take place?",
+  "What is the official weight of Gastly?",
+  "What is the capital of Canada?",
+  "What is the capital of Australia?",
+  "What is the capital of Japan?",
+  "What is the capital of Brazil?",
+  "What is the capital of New Zealand?"
  ],
  "topics": [
   "Minecraft",
@@ -99,6 +114,9 @@
   "Cars and supercars",
   "Inventions that changed the world",
   "Space and the planets",
-  "Famous landmarks"
+  "Famous landmarks",
+  "Dinosaurs",
+  "Pokemon",
+  "World capitals"
  ]
 }
