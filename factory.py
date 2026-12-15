@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
 HISTORY = os.path.join(HERE, "history.json")
 TOPICS = os.path.join(HERE, "topics.txt")
-MODELS = [m for m in os.environ.get("GEMINI_MODELS", "gemini-flash-latest,gemini-2.5-flash").split(",") if m]
+MODELS = [m for m in os.environ.get("GEMINI_MODELS", "gemini-flash-latest,gemini-3.5-flash-lite,gemini-flash-lite-latest").split(",") if m]
 THEMES = ["neon", "ocean", "fire", "forest"]
 
 
@@ -33,33 +33,54 @@ def log(*a):
 
 
 # ---------------------------------------------------------------- Gemini
+SEARCH_OK = True   # turned off for the rest of the run if the free plan refuses Google Search
+
+
 def gemini(prompt, search=True, temperature=0.9):
+    """Ask Gemini. Tries each free model, with Google Search first and without it as backup."""
+    global SEARCH_OK
     key = os.environ.get("GEMINI_API_KEY", "")
     if not key:
         raise SystemExit("GEMINI_API_KEY secret is missing")
-    body = {"contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": temperature, "maxOutputTokens": 8000}}
-    if search:
-        body["tools"] = [{"google_search": {}}]
     last = None
     for model in MODELS:
-        for attempt in range(3):
-            req = urllib.request.Request(
-                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                data=json.dumps(body).encode(), method="POST",
-                headers={"Content-Type": "application/json", "x-goog-api-key": key})
-            try:
-                with urllib.request.urlopen(req, timeout=180) as r:
-                    data = json.load(r)
-                parts = data["candidates"][0]["content"]["parts"]
-                return "".join(p.get("text", "") for p in parts)
-            except urllib.error.HTTPError as e:
-                last = f"{model} HTTP {e.code}: {e.read()[:300]!r}"
-            except Exception as e:  # noqa
-                last = f"{model}: {e!r}"[:300]
-            log("gemini retry:", last)
-            time.sleep(10 * (attempt + 1))
+        modes = [True, False] if (search and SEARCH_OK) else [False]
+        for use_search in modes:
+            text = prompt if use_search else prompt + NO_SEARCH_NOTE
+            body = {"contents": [{"parts": [{"text": text}]}],
+                    "generationConfig": {"temperature": temperature, "maxOutputTokens": 8000}}
+            if use_search:
+                body["tools"] = [{"google_search": {}}]
+            for attempt in range(2):
+                req = urllib.request.Request(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                    data=json.dumps(body).encode(), method="POST",
+                    headers={"Content-Type": "application/json", "x-goog-api-key": key})
+                try:
+                    with urllib.request.urlopen(req, timeout=180) as r:
+                        data = json.load(r)
+                    parts = data["candidates"][0]["content"]["parts"]
+                    log(f"gemini ok: {model}, search={'on' if use_search else 'off'}")
+                    return "".join(p.get("text", "") for p in parts)
+                except urllib.error.HTTPError as e:
+                    last = f"{model} search={use_search} HTTP {e.code}: {e.read()[:200]!r}"
+                    if e.code == 404:
+                        break                      # model gone, try the next one
+                    if e.code in (400, 429) and use_search:
+                        SEARCH_OK = False          # free plan has no search here; go without
+                        break
+                except Exception as e:  # noqa
+                    last = f"{model}: {e!r}"[:300]
+                log("gemini retry:", last)
+                time.sleep(15 * (attempt + 1))
     raise RuntimeError("Gemini failed: " + str(last))
+
+
+NO_SEARCH_NOTE = """
+
+IMPORTANT: you cannot search the web right now. Only use facts that are well established and
+have been true for at least a year. Avoid anything about the last 12 months, upcoming releases,
+prices, rankings or records that could have changed. When checking, mark ok=false if unsure."""
 
 
 def extract_json(text):
@@ -81,6 +102,7 @@ Write ONE quiz with exactly 5 questions about this topic.
 - Questions max 90 characters. Each answer option max 32 characters.
 - "fact": a short surprising extra fact shown after the answer, max 60 characters.
 - Family-friendly. No violence details, no real crimes, no politics, no religion.
+- Hashtags: 3-4 specific ones for this topic (e.g. #gta6 #rockstargames), we add #fyp ourselves.
 - Don't repeat these questions we already used: {used}
 
 Return ONLY JSON in a ```json block, like:
@@ -168,8 +190,18 @@ def write_quiz(topic, history):
         "theme": random.choice(THEMES), "outro_text": "Comment your score",
         "outro_voice": "How many did you get? Comment your score!",
         "caption": (quiz.get("caption") or "How many did you get?")[:110],
-        "hashtags": quiz.get("hashtags") or "#quiz #trivia #fyp",
+        "hashtags": fix_hashtags(quiz.get("hashtags") or "#quiz #trivia"),
     }
+
+
+def fix_hashtags(tags):
+    """Clean hashtags, always include #fyp #quiz #trivia, max 6."""
+    found = re.findall(r"#\w+", tags)
+    out = []
+    for t in ["#fyp"] + found + ["#quiz", "#trivia", "#quiztime"]:
+        if t.lower() not in [o.lower() for o in out]:
+            out.append(t.lower())
+    return " ".join(out[:6])
 
 
 # ---------------------------------------------------------------- main
@@ -184,7 +216,7 @@ def render_job(job, name):
     path = os.path.join(OUT, name + ".mp4")
     Q.render_quiz(job, path)
     with open(os.path.join(OUT, name + ".txt"), "w", encoding="utf-8") as f:
-        f.write(f"{job.get('caption', 'How many did you get?')}\n\n{job.get('hashtags', '#quiz #trivia #fyp')}\n\n"
+        f.write(f"{job.get('caption', 'How many did you get?')}\n\n{fix_hashtags(job.get('hashtags', ''))}\n\n"
                 "Answers:\n" + "\n".join(f"{i + 1}. {q['options'][q['answer']]}" for i, q in enumerate(job["questions"])))
     log("made", path)
 

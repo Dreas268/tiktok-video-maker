@@ -81,4 +81,4 @@ jobs:
           git config user.name "quiz-factory"
           git config user.email "quiz-factory@users.noreply.github.com"
           git add history.json
-          git diff --cached --quiet || (git commit -m "Update quiz history" && git push)
+          git diff --cached --quiet || (git commit -m "Update quiz history" && git pull --rebase -q && git push)
