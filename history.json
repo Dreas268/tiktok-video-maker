@@ -95,7 +95,16 @@
   "What is the capital of Australia?",
   "What is the capital of Japan?",
   "What is the capital of Brazil?",
-  "What is the capital of New Zealand?"
+  "What is the capital of New Zealand?",
+  "Which fast food chain was founded first?",
+  "In which city was the first Taco Bell opened?",
+  "What was the original mascot for Wendy's?",
+  "What year was the first Subway restaurant opened?",
+  "Who captained West Indies to win the first two Men's Cricket World Cups?",
+  "Which West Indian holds the record for the highest individual Test score?",
+  "How many consecutive sixes did Carlos Brathwaite hit to win the 2016 T20 World Cup?",
+  "Who was the first bowler in Test cricket history to reach 500 career wickets?",
+  "Who is the only player with a Test 300, an ODI 200, and a T20I century?"
  ],
  "topics": [
   "Minecraft",
@@ -117,6 +126,8 @@
   "Famous landmarks",
   "Dinosaurs",
   "Pokemon",
-  "World capitals"
+  "World capitals",
+  "Fast food chains history",
+  "Cricket and the West Indies"
  ]
 }
