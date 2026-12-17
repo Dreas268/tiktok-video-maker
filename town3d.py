@@ -274,12 +274,19 @@ def lights(time):
     elif time == "dusk":
         sun.energy = 2.2
         sun.color = (1.0, 0.62, 0.38)
-        o.rotation_euler = (math.radians(78), 0, math.radians(200))
+        o.rotation_euler = (math.radians(76), 0, math.radians(25))
     else:
         sun.energy = 3.5
         sun.color = (1.0, 0.96, 0.9)
-        o.rotation_euler = (math.radians(50), 0, math.radians(150))
+        o.rotation_euler = (math.radians(50), 0, math.radians(30))
     sun.angle = math.radians(3)
+    fill = bpy.data.lights.new("fill", "SUN")       # soft cool fill so shadows aren't black
+    fo = bpy.data.objects.new("fill", fill)
+    bpy.context.collection.objects.link(fo)
+    fill.energy = 0.25 if time == "night" else 0.6
+    fill.color = (0.7, 0.8, 1.0)
+    fill.angle = math.radians(30)
+    fo.rotation_euler = (math.radians(60), 0, math.radians(-150))
 
 
 # ------------------------------------------------------------------ town
@@ -398,7 +405,7 @@ def build_town(cfg):
             mat("winlit", "#ffd27a", 0.4, "#ffc35a", 6.0) if night else mat("win", "#9fb8cc", 0.15, metal=0.2))
     sign = text_texture([cfg.get("town", "Bell Hollow").upper() + " TOWN HALL"], os.path.join(TEX_DIR, "th_sign.png"),
                         w=1400, h=180, bg=(225, 215, 190, 255), fg=(70, 55, 35, 255), border=False)
-    plane("th_sign", 9, 1.15, (56.9, 0, 7.6), (math.radians(90), 0, math.radians(-90)), image_mat("th_sign", sign))
+    plane("th_sign", 10, 1.1, (55.1, 0, 8.8), (math.radians(90), 0, math.radians(-90)), image_mat("th_sign", sign))
     cyl("flagpole", 0.08, 12, (53, 6, 6), mat("metal", "#cfcfcf", 0.3, metal=0.8), verts=8)
     box("flag", (0.05, 2.2, 1.3), (53, 7.15, 11.2), mat("flag", "#2b3f6b", 0.7))
     if night:
@@ -438,7 +445,10 @@ def build_town(cfg):
     box("hilltower", (2.4, 2.4, 6), (12, 136, 34), hh)
     box("hillwin", (0.9, 0.2, 1.1), (11.4, 131.9, 31), mat("winlit", "#ffd27a", 0.4, "#ffc35a", 12.0) if night else mat("win", "#9fb8cc", 0.15))
     for _ in range(40):
-        pine(rng.uniform(-120, 120), rng.uniform(40, 100), rng, rng.uniform(1.2, 2.2))
+        px, py = rng.uniform(-120, 120), rng.uniform(40, 100)
+        if abs(px - 10) < 18:
+            continue
+        pine(px, py, rng, rng.uniform(1.2, 2.2))
     for _ in range(25):
         pine(rng.uniform(-120, 120), rng.uniform(-100, -40), rng, rng.uniform(1.2, 2.2))
     # parked cars
@@ -557,15 +567,15 @@ def setup_shot(shot, cfg, rng):
         if t == "closeup":
             camera((x + jitter, y - 2.6, z + 4.5 * U), head + Vector((0, 0, 0.05)), lens=50, dof_target=head, fstop=1.8)
         else:
-            camera((x + 1.2 + jitter, y - 5.2, z + 1.4), Vector((x, y, z + 1.0)), lens=35, dof_target=head, fstop=2.8)
+            camera((x + 1.0 + jitter, y - 4.3, z + 1.45), Vector((x, y, z + 1.15)), lens=35, dof_target=head, fstop=2.8)
     elif t == "two_shot":
         ids = [c for c in (shot.get("character"), shot.get("character2")) if c in chars][:2] or list(chars)[:2]
         x, y, z = 22, 1.5, 0.07
         if len(ids) >= 1:
-            character(ids[0], chars[ids[0]], expr, (x - 1.2, y, z), -70)
+            character(ids[0], chars[ids[0]], expr, (x - 0.95, y, z), 55)
         if len(ids) >= 2:
-            character(ids[1], chars[ids[1]], shot.get("expression2", "neutral"), (x + 1.2, y, z), 70)
-        camera((x + 0.6, y - 6.5, z + 1.8), Vector((x, y, z + 1.4)), lens=40, dof_target=Vector((x, y, 1.6)), fstop=3.5)
+            character(ids[1], chars[ids[1]], shot.get("expression2", "neutral"), (x + 0.95, y, z), -55)
+        camera((x + 0.3, y - 4.6, z + 1.75), Vector((x, y, z + 1.55)), lens=40, dof_target=Vector((x, y, 1.6)), fstop=3.2)
     elif t == "poster":
         lines = [l.strip() for l in (shot.get("prop_text") or "MISSING|LAST SEEN TONIGHT").split("|") if l.strip()]
         px = 10
@@ -577,11 +587,11 @@ def setup_shot(shot, cfg, rng):
     elif t == "town_hall":
         camera((36, -7, 2.2), Vector((58, 0, 6)), lens=30)
     elif t == "store":
-        camera((40, 3.5, 2.0), Vector((40, -12, 3.6)), lens=28)
+        camera((40, 9, 2.4), Vector((40, -12, 4.2)), lens=26)
     elif t == "house":
         camera((-32 + rng.uniform(-2, 2), 2.0, 1.8), Vector((-36, 16, 4)), lens=30)
     elif t == "hill_house":
-        camera((8, 40, 3), Vector((10, 135, 31)), lens=85)
+        camera((10, 30, 6), Vector((10, 135, 31)), lens=80)
     else:  # wide_street
         camera((-75, rng.uniform(-1.5, 1.5), 2.0), Vector((40, 0, 3.5)), lens=32)
     # extra posters on the poles for flavour, if the story has one
@@ -594,15 +604,23 @@ def render_all(cfg, out_dir):
     os.makedirs(out_dir, exist_ok=True)
     os.makedirs(TEX_DIR, exist_ok=True)
     rng = random.Random(cfg.get("seed", 7))
+    sc = reset()
+    world(cfg.get("time", "dusk"))
+    lights(cfg.get("time", "dusk"))
+    build_town(cfg)
+    base = set(bpy.data.objects.keys())
     for shot in cfg["shots"]:
-        sc = reset()
-        world(cfg.get("time", "dusk"))
-        lights(cfg.get("time", "dusk"))
-        build_town(cfg)
+        out = os.path.join(out_dir, shot["id"] + ".png")
+        if os.path.exists(out):
+            continue
         setup_shot(shot, cfg, rng)
-        sc.render.filepath = os.path.join(out_dir, shot["id"] + ".png")
+        sc.render.filepath = out
         bpy.ops.render.render(write_still=True)
         print("[town3d] rendered", shot["id"], shot["type"], flush=True)
+        # remove this shot's characters, props and camera
+        extra = [bpy.data.objects[n] for n in bpy.data.objects.keys() if n not in base]
+        for o in extra:
+            bpy.data.objects.remove(o, do_unlink=True)
 
 
 if __name__ == "__main__":

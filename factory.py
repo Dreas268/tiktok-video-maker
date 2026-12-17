@@ -36,7 +36,7 @@ def log(*a):
 SEARCH_OK = True   # turned off for the rest of the run if the free plan refuses Google Search
 
 
-def gemini(prompt, search=True, temperature=0.9):
+def gemini(prompt, search=True, temperature=0.9, max_tokens=8000):
     """Ask Gemini. Tries each free model, with Google Search first and without it as backup."""
     global SEARCH_OK
     key = os.environ.get("GEMINI_API_KEY", "")
@@ -48,7 +48,7 @@ def gemini(prompt, search=True, temperature=0.9):
         for use_search in modes:
             text = prompt if use_search else prompt + NO_SEARCH_NOTE
             body = {"contents": [{"parts": [{"text": text}]}],
-                    "generationConfig": {"temperature": temperature, "maxOutputTokens": 8000}}
+                    "generationConfig": {"temperature": temperature, "maxOutputTokens": max_tokens}}
             if use_search:
                 body["tools"] = [{"google_search": {}}]
             for attempt in range(2):

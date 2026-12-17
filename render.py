@@ -304,12 +304,12 @@ def wrap(text, size, max_w):
     return lines
 
 
-def caption_groups(words):
+def caption_groups(words, max_words=3):
     groups, cur = [], []
     for i, w in enumerate(words):
         cur.append(i)
         txt = " ".join(words[j][0] for j in cur)
-        if len(cur) >= 3 or re.search(r"[.,!?;:]$", w[0]) or len(txt) > 13:
+        if len(cur) >= max_words or re.search(r"[.,!?;:]$", w[0]) or len(txt) > 13:
             groups.append(cur)
             cur = []
     if cur:
@@ -317,7 +317,7 @@ def caption_groups(words):
     return groups
 
 
-def build_ass(words, total, hook, cta, path):
+def build_ass(words, total, hook, cta, path, tag="FICTIONAL STORY", part_label="", max_words=3):
     hdr = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -331,13 +331,16 @@ Style: Cap,{FONT_NAME},120,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,1
 Style: Hook,{FONT_NAME},112,&H00FFFFFF,&H00FFFFFF,&H001C1CE0,&H001C1CE0,0,0,0,0,100,100,1,0,3,18,0,8,70,70,0
 Style: Cta,{FONT_NAME},84,&H0000E5FF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,1,0,1,7,3,8,70,70,0
 Style: Tag,{FONT_NAME},34,&H40FFFFFF,&H00FFFFFF,&H80000000,&H00000000,0,0,0,0,100,100,2,0,1,2,0,8,60,60,0
+Style: Part,{FONT_NAME},58,&H0000E5FF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,2,0,1,5,2,8,60,60,0
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     ev = []
     # small honest label, top
-    ev.append(f"Dialogue: 0,{ass_time(0)},{ass_time(total)},Tag,,0,0,0,,{{\\pos({W//2},150)}}FICTIONAL STORY")
+    ev.append(f"Dialogue: 0,{ass_time(0)},{ass_time(total)},Tag,,0,0,0,,{{\\pos({W//2},150)}}{ass_escape(tag)}")
+    if part_label:
+        ev.append(f"Dialogue: 0,{ass_time(0)},{ass_time(total)},Part,,0,0,0,,{{\\pos({W//2},200)}}{ass_escape(part_label)}")
 
     # hook: on screen from frame 0
     hook_end = 3.0
@@ -353,7 +356,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
               f"{{\\pos({W//2},330)\\fad(0,200)\\t(0,120,\\fscx104\\fscy104)\\t(120,240,\\fscx100\\fscy100)}}{hook_txt}")
 
     # word-by-word captions
-    groups = caption_groups(words)
+    groups = caption_groups(words, max_words)
     for gi, g in enumerate(groups):
         g_end = words[g[-1]][2]
         if gi + 1 < len(groups):
@@ -387,10 +390,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 
 # ---------------------------------------------------------------- render
-def vignette():
+def vignette(level=0.82):
     y, x = np.ogrid[:H, :W]
     d = np.sqrt(((x - W / 2) / (W * 0.75)) ** 2 + ((y - H / 2) / (H * 0.70)) ** 2)
-    v = np.clip(1.0 - 0.55 * d ** 2, 0.35, 1.0) * 0.82   # darken a bit for readable text
+    v = np.clip(1.0 - 0.55 * d ** 2, 0.35, 1.0) * level   # darken a bit for readable text
     v = (v * 255).astype(np.uint8)
     return cv2.merge([v, v, v])
 
@@ -406,7 +409,16 @@ def render(job, out_path):
 
     wav = os.path.join(WORK, "voice.wav")
     words, total = make_voice(script, narrator, wav)
+    min_s = float(job.get("min_seconds", 0))
+    if min_s and total + 0.6 < min_s and os.environ.get("VOICE_ENGINE", "kokoro") != "silent":
+        speed = float(os.environ.get("VOICE_SPEED", "1.12"))
+        os.environ["VOICE_SPEED"] = str(max(0.9, round(speed * (total + 0.6) / min_s, 3)))
+        log(f"voice was {total:.1f}s, re-recording slower at {os.environ['VOICE_SPEED']}")
+        words, total = make_voice(script, narrator, wav)
+        os.environ["VOICE_SPEED"] = str(speed)
     total = max(total, words[-1][2] if words else 0) + 0.6
+    if min_s:
+        total = max(total, min_s)   # hold the ending card if it's still a little short
     log(f"voice ready: {total:.1f}s, {len(words)} words")
 
     seed = int(job.get("seed", rng.randint(1, 900000)))
@@ -422,9 +434,10 @@ def render(job, out_path):
     times = scene_times(scenes, words, total)
     shots = build_shots(times, rng)
     ass = os.path.join(WORK, "captions.ass")
-    build_ass(words, total, hook, cta, ass)
+    build_ass(words, total, hook, cta, ass, tag=job.get("tag", "FICTIONAL STORY"),
+              part_label=job.get("part_label", ""), max_words=int(job.get("caption_words", 3)))
 
-    vig = vignette()
+    vig = vignette(float(job.get("darken", 0.82)))
     nframes = int(math.ceil(total * FPS))
     cmd = ["ffmpeg", "-y", "-loglevel", "error",
            "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
