@@ -28,8 +28,9 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT = os.path.join(HERE, "fonts", "Anton-Regular.ttf")
 TEX_DIR = os.path.join(os.environ.get("WORK_DIR", os.path.join(HERE, "work")), "tex")
-RES_X, RES_Y = int(os.environ.get("RES_X", 864)), int(os.environ.get("RES_Y", 1536))
-SAMPLES = int(os.environ.get("SAMPLES", 24))
+RES_X, RES_Y = int(os.environ.get("RES_X", 1080)), int(os.environ.get("RES_Y", 1920))
+SAMPLES = int(os.environ.get("SAMPLES", 32))
+TIME = "dusk"
 U = 0.4                      # one "stud" in metres
 
 # ------------------------------------------------------------------ helpers
@@ -43,21 +44,98 @@ def hex_rgb(h, a=1.0):
 _mats = {}
 
 
-def mat(name, color="#808080", rough=0.7, emit=None, strength=0.0, metal=0.0):
-    key = (name, color, rough, emit, strength)
+def mat(name, color="#808080", rough=0.7, emit=None, strength=0.0, metal=0.0, detail="noise"):
+    """detail: None | noise | grass | asphalt | siding | brick | tiles | wood"""
+    if name.startswith(("win", "lamp", "glass", "paint", "white")) or emit:
+        detail = None
+    key = (name, color, rough, emit, strength, detail)
     if key in _mats:
         return _mats[key]
     m = bpy.data.materials.new(name)
     m.use_nodes = True
-    b = m.node_tree.nodes["Principled BSDF"]
-    b.inputs["Base Color"].default_value = hex_rgb(color)
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    base = hex_rgb(color)
+    b.inputs["Base Color"].default_value = base
     b.inputs["Roughness"].default_value = rough
     b.inputs["Metallic"].default_value = metal
     if emit:
         b.inputs["Emission Color"].default_value = hex_rgb(emit)
         b.inputs["Emission Strength"].default_value = strength
+    if detail:
+        try:
+            _add_detail(nt, b, base, detail)
+        except Exception as ex:  # noqa  (never let a texture break the render)
+            print("[town3d] detail skipped:", detail, ex)
     _mats[key] = m
     return m
+
+
+def _add_detail(nt, b, base, detail):
+    L = nt.links.new
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    dark = tuple(c * 0.62 for c in base[:3]) + (1,)
+    light = tuple(min(1, c * 1.18) for c in base[:3]) + (1,)
+    noise = nt.nodes.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = {"grass": 0.9, "asphalt": 3.0}.get(detail, 1.6)
+    noise.inputs["Detail"].default_value = 8.0
+    noise.inputs["Roughness"].default_value = 0.6
+    L(tc.outputs["Object"], noise.inputs["Vector"])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].color = dark
+    ramp.color_ramp.elements[0].position = 0.3
+    ramp.color_ramp.elements[1].color = light
+    ramp.color_ramp.elements[1].position = 0.7
+    L(noise.outputs["Fac"], ramp.inputs["Fac"])
+    mix = nt.nodes.new("ShaderNodeMixRGB")
+    mix.blend_type = "MIX"
+    mix.inputs["Fac"].default_value = {"grass": 0.75, "asphalt": 0.5, "noise": 0.3}.get(detail, 0.35)
+    mix.inputs["Color1"].default_value = base
+    L(ramp.outputs["Color"], mix.inputs["Color2"])
+    color_out = mix.outputs["Color"]
+    height = noise.outputs["Fac"]
+    strength = {"grass": 0.35, "asphalt": 0.25}.get(detail, 0.08)
+    if detail in ("siding", "wood"):
+        wave = nt.nodes.new("ShaderNodeTexWave")
+        wave.wave_type = "BANDS"
+        wave.bands_direction = "Z" if detail == "siding" else "X"
+        wave.wave_profile = "SAW"
+        wave.inputs["Scale"].default_value = 2.2 if detail == "siding" else 6.0
+        wave.inputs["Distortion"].default_value = 0.0 if detail == "siding" else 2.0
+        L(tc.outputs["Object"], wave.inputs["Vector"])
+        m2 = nt.nodes.new("ShaderNodeMixRGB")
+        m2.blend_type = "MULTIPLY"
+        m2.inputs["Fac"].default_value = 0.25
+        L(color_out, m2.inputs["Color1"])
+        L(wave.outputs["Color"], m2.inputs["Color2"])
+        color_out = m2.outputs["Color"]
+        height = wave.outputs["Fac"]
+        strength = 0.25
+    if detail in ("brick", "tiles"):
+        br = nt.nodes.new("ShaderNodeTexBrick")
+        br.inputs["Color1"].default_value = base
+        br.inputs["Color2"].default_value = light
+        br.inputs["Mortar"].default_value = (0.75, 0.73, 0.7, 1) if detail == "brick" else tuple(c * 0.55 for c in base[:3]) + (1,)
+        br.inputs["Scale"].default_value = 3.0 if detail == "brick" else 0.6
+        br.inputs["Mortar Size"].default_value = 0.02 if detail == "brick" else 0.01
+        if detail == "tiles":
+            br.offset = 0.0
+            br.inputs["Row Height"].default_value = 0.5
+            br.inputs["Brick Width"].default_value = 0.5
+        L(tc.outputs["Object"], br.inputs["Vector"])
+        m3 = nt.nodes.new("ShaderNodeMixRGB")
+        m3.inputs["Fac"].default_value = 0.85
+        L(color_out, m3.inputs["Color1"])
+        L(br.outputs["Color"], m3.inputs["Color2"])
+        color_out = m3.outputs["Color"]
+        height = br.outputs["Fac"]
+        strength = 0.3
+    L(color_out, b.inputs["Base Color"])
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = strength
+    bump.inputs["Distance"].default_value = 0.05
+    L(height, bump.inputs["Height"])
+    L(bump.outputs["Normal"], b.inputs["Normal"])
 
 
 def image_mat(name, path, emit_strength=0.0):
@@ -137,37 +215,92 @@ def font(size):
     return ImageFont.truetype(FONT, size)
 
 
-def face_texture(expr, path):
+def face_texture(expr, path, eye="#3b2414", lashes=False):
     S = 512
     im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    black = (25, 20, 20, 255)
-    ey, ex1, ex2, er = 230, 170, 342, 34
-    brow = {"neutral": (0, 0), "shocked": (-18, 0), "scared": (-14, 10), "worried": (-6, 14),
-            "angry": (6, -16), "happy": (-6, 0), "sad": (-4, 12), "suspicious": (4, -8), "blink": (0, 0)}
+    black = (28, 20, 18, 255)
+    iris = tuple(int(eye.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
+    ey, ex1, ex2 = 232, 168, 344
+    big = expr in ("shocked", "scared")
+    rw, rh = (44, 54) if big else (40, 46)
+    brow = {"neutral": (0, 0), "shocked": (-26, 0), "scared": (-18, 12), "worried": (-8, 16),
+            "angry": (8, -18), "happy": (-8, 0), "sad": (-4, 14), "suspicious": (6, -10), "blink": (0, 0)}
     lift, tilt = brow.get(expr, (0, 0))
+    # soft cheeks
+    for cx in (ex1 - 20, ex2 + 20):
+        d.ellipse([cx - 34, 300, cx + 34, 330], fill=(230, 120, 110, 70))
     for cx, sgn in ((ex1, 1), (ex2, -1)):
         if expr in ("blink", "happy"):
-            d.arc([cx - er, ey - er + 10, cx + er, ey + er + 10], 200 if expr == "blink" else 200, 340, fill=black, width=12)
-        elif expr == "suspicious":
-            d.rectangle([cx - er, ey - 6, cx + er, ey + 14], fill=black)
+            d.arc([cx - rw, ey - rh + 18, cx + rw, ey + rh + 18], 200, 340, fill=black, width=12)
         else:
-            rr = er + (10 if expr in ("shocked", "scared") else 0)
-            d.ellipse([cx - rr * 0.8, ey - rr, cx + rr * 0.8, ey + rr], fill=black)
-            d.ellipse([cx - rr * 0.35, ey - rr * 0.6, cx + rr * 0.05, ey - rr * 0.15], fill=(255, 255, 255, 255))
-        by = ey - 70 + lift
-        d.line([cx - 45, by + tilt * sgn, cx + 45, by - tilt * sgn], fill=black, width=14)
-    my = 360
+            d.ellipse([cx - rw, ey - rh, cx + rw, ey + rh], fill=(250, 248, 242, 255), outline=black, width=6)
+            ir = 22 if big else 26
+            ox = 0 if expr != "suspicious" else -10 * sgn
+            d.ellipse([cx - ir + ox, ey - ir + 4, cx + ir + ox, ey + ir + 4], fill=iris)
+            pr = 11 if big else 13
+            d.ellipse([cx - pr + ox, ey - pr + 4, cx + pr + ox, ey + pr + 4], fill=black)
+            d.ellipse([cx - 14 + ox, ey - 12, cx - 3 + ox, ey - 1], fill=(255, 255, 255, 255))
+            if expr in ("suspicious", "angry", "sad", "worried"):     # heavy upper lid
+                lid = {"suspicious": 30, "angry": 22, "sad": 18, "worried": 12}[expr]
+                d.rectangle([cx - rw - 2, ey - rh - 2, cx + rw + 2, ey - rh + lid], fill=(0, 0, 0, 0))
+                d.line([cx - rw, ey - rh + lid, cx + rw, ey - rh + lid + (6 * sgn if expr == "angry" else 0)], fill=black, width=8)
+            if lashes:
+                d.line([cx + sgn * -rw, ey - rh + 12, cx + sgn * -(rw + 14), ey - rh], fill=black, width=7)
+        by = ey - 82 + lift
+        d.line([cx - 46, by + tilt * sgn, cx + 46, by - tilt * sgn], fill=black, width=15)
+    my = 368
     if expr in ("shocked", "scared"):
-        d.ellipse([226, my - 30, 286, my + 40], fill=black)
+        d.ellipse([228, my - 34, 284, my + 42], fill=black)
+        d.rectangle([238, my - 30, 274, my - 18], fill=(250, 250, 250, 255))
     elif expr == "happy":
-        d.chord([196, my - 40, 316, my + 40], 0, 180, fill=black)
+        d.chord([194, my - 44, 318, my + 44], 0, 180, fill=black)
+        d.chord([214, my - 4, 298, my + 20], 0, 180, fill=(250, 250, 250, 255))
     elif expr in ("sad", "worried"):
         d.arc([206, my, 306, my + 60], 200, 340, fill=black, width=12)
     elif expr == "angry":
-        d.line([206, my + 10, 306, my], fill=black, width=14)
+        d.line([206, my + 12, 306, my], fill=black, width=14)
+    elif expr == "suspicious":
+        d.line([216, my + 6, 296, my - 6], fill=black, width=12)
     else:
-        d.line([216, my, 296, my], fill=black, width=12)
+        d.arc([216, my - 30, 296, my + 10], 30, 150, fill=black, width=11)
+    im.save(path)
+    return path
+
+
+def shirt_texture(look, path):
+    """Front of the torso: collar, hoodie pocket, jacket, buttons..."""
+    W_, H_ = 400, 400
+    sh = tuple(int(look.get("shirt", "#777777").lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
+    im = Image.new("RGBA", (W_, H_), sh + (255,))
+    d = ImageDraw.Draw(im)
+    darker = tuple(int(c * 0.7) for c in sh) + (255,)
+    outfit = look.get("outfit", "tshirt")
+    inner = tuple(int(look.get("inner", "#e8e4da").lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
+    if outfit == "hoodie":
+        d.polygon([(120, 0), (200, 70), (280, 0)], fill=darker)
+        d.line([(170, 40), (165, 170)], fill=(235, 235, 230, 255), width=8)
+        d.line([(230, 40), (235, 170)], fill=(235, 235, 230, 255), width=8)
+        d.rounded_rectangle([90, 230, 310, 340], 30, fill=darker)
+    elif outfit == "jacket":
+        d.polygon([(150, 0), (250, 0), (230, 400), (170, 400)], fill=inner)
+        d.line([(150, 0), (170, 400)], fill=darker, width=10)
+        d.line([(250, 0), (230, 400)], fill=darker, width=10)
+        d.polygon([(110, 0), (165, 110), (150, 0)], fill=darker)
+        d.polygon([(290, 0), (235, 110), (250, 0)], fill=darker)
+    elif outfit == "uniform":
+        d.polygon([(140, 0), (200, 60), (260, 0)], fill=darker)
+        for y in range(80, 400, 70):
+            d.ellipse([192, y, 208, y + 16], fill=(230, 210, 120, 255))
+        d.rectangle([250, 110, 320, 170], outline=darker, width=6)
+        d.polygon([(270, 120), (300, 120), (285, 150)], fill=(230, 200, 90, 255))
+    elif outfit == "sweater":
+        d.ellipse([140, -40, 260, 50], fill=darker)
+        for y in range(120, 400, 60):
+            d.line([(0, y), (400, y)], fill=darker, width=10)
+    else:  # tshirt
+        d.ellipse([140, -50, 260, 40], fill=darker)
+    d.rectangle([0, 370, 400, 400], fill=(40, 35, 30, 255))      # belt line
     im.save(path)
     return path
 
@@ -227,7 +360,48 @@ def reset():
             sc.view_settings.view_transform = "Filmic"
         except Exception:  # noqa
             pass
+    sc.view_settings.exposure = {"dusk": 0.45, "night": 0.7, "day": 0.1}.get(TIME, 0.4)
     return sc
+
+
+def compositor(sc, time):
+    """Glow around lights + soft distance fog, done after rendering (cheap)."""
+    try:
+        sc.view_layers[0].use_pass_mist = True
+        sc.world.mist_settings.start = 18
+        sc.world.mist_settings.depth = 170
+        sc.world.mist_settings.falloff = "QUADRATIC"
+        sc.use_nodes = True
+        nt = sc.node_tree
+        for n in list(nt.nodes):
+            nt.nodes.remove(n)
+        rl = nt.nodes.new("CompositorNodeRLayers")
+        fog = nt.nodes.new("CompositorNodeMixRGB")
+        fog.blend_type = "MIX"
+        fog.inputs[2].default_value = {"dusk": (0.95, 0.62, 0.48, 1), "night": (0.08, 0.11, 0.2, 1),
+                                       "day": (0.75, 0.82, 0.92, 1)}.get(time, (0.9, 0.6, 0.5, 1))
+        mul = nt.nodes.new("CompositorNodeMath")
+        mul.operation = "MULTIPLY"
+        mul.inputs[1].default_value = 0.55 if time != "night" else 0.7
+        nt.links.new(rl.outputs["Mist"], mul.inputs[0])
+        nt.links.new(mul.outputs[0], fog.inputs[0])
+        nt.links.new(rl.outputs["Image"], fog.inputs[1])
+        glare = nt.nodes.new("CompositorNodeGlare")
+        glare.glare_type = "FOG_GLOW"
+        glare.quality = "MEDIUM"
+        glare.threshold = 0.9
+        glare.size = 8
+        glare.mix = -0.55
+        nt.links.new(fog.outputs[0], glare.inputs[0])
+        cb = nt.nodes.new("CompositorNodeColorBalance")     # warm highlights, cool shadows
+        cb.correction_method = "LIFT_GAMMA_GAIN"
+        cb.lift = (0.97, 0.99, 1.04)
+        cb.gain = (1.04, 1.0, 0.95)
+        nt.links.new(glare.outputs[0], cb.inputs[1])
+        out = nt.nodes.new("CompositorNodeComposite")
+        nt.links.new(cb.outputs[0], out.inputs[0])
+    except Exception as ex:  # noqa
+        print("[town3d] compositor skipped:", ex)
 
 
 def world(time):
@@ -290,7 +464,7 @@ def lights(time):
 
 
 # ------------------------------------------------------------------ town
-HOUSE_COLORS = ["#4f6d8f", "#8a5a44", "#b9a27a", "#5c7a5a", "#7a5f86", "#c9c3b5", "#3f5f6f", "#9b4f45"]
+HOUSE_COLORS = ["#5b86c4", "#c4664a", "#e6cf8f", "#6fae6a", "#a77cc9", "#f2ede2", "#4fa3b5", "#d9574a", "#f0a3b8"]
 ROOF_COLORS = ["#3a3a3f", "#5a3b2e", "#2f3a45", "#4a4a4a"]
 
 
@@ -298,7 +472,7 @@ def house(x, y, face, rng, night, name="house"):
     """face = +1: front faces +y, -1: front faces -y"""
     w, d, h = rng.uniform(8, 11), rng.uniform(7, 9), rng.uniform(5, 6.5)
     col = rng.choice(HOUSE_COLORS)
-    body = box(f"{name}_body", (w, d, h), (x, y, h / 2), mat("wall" + col, col, 0.85), bevel=0.05)
+    body = box(f"{name}_body", (w, d, h), (x, y, h / 2), mat("wall" + col, col, 0.85, detail="siding"), bevel=0.05)
     # roof: two slanted boxes
     rc = rng.choice(ROOF_COLORS)
     rm = mat("roof" + rc, rc, 0.8)
@@ -320,7 +494,7 @@ def house(x, y, face, rng, night, name="house"):
         box(f"{name}_w2", (1.4, 0.16, 1.2), (x + rng.choice((-1, 1)) * w / 3.2, fy, h * 0.55 + 2.4 if h > 6 else h * 0.55), win).hide_render = h <= 6
     box(f"{name}_door", (1.4, 0.15, 2.6), (x, fy, 1.3), mat("door", rng.choice(["#5b3a29", "#2e4b3c", "#7a2e2e"]), 0.6))
     # porch
-    porch = mat("porch", "#7b5a3c", 0.8)
+    porch = mat("porch", "#7b5a3c", 0.8, detail="wood")
     box(f"{name}_porch", (w * 0.7, 2.6, 0.35), (x, y + face * (d / 2 + 1.3), 0.18), porch, bevel=0.03)
     for px in (-w * 0.33, w * 0.33):
         box(f"{name}_post", (0.25, 0.25, 2.8), (x + px, y + face * (d / 2 + 2.4), 1.55), frame)
@@ -371,10 +545,10 @@ def build_town(cfg):
     rng = random.Random(cfg.get("seed", 7))
     night = cfg.get("time", "dusk") == "night"
     # ground, road, sidewalks
-    plane("ground", 400, 400, (0, 0, 0), (0, 0, 0), mat("grass", "#55683a", 0.95))
-    box("road", (220, 9, 0.06), (0, 0, 0.03), mat("asphalt", "#2a2b2e", 0.85))
+    plane("ground", 400, 400, (0, 0, 0), (0, 0, 0), mat("grass", "#5f9a3a" if TIME == "day" else "#55683a", 0.95, detail="grass"))
+    box("road", (220, 9, 0.06), (0, 0, 0.03), mat("asphalt", "#34353a", 0.85, detail="asphalt"))
     for s in (1, -1):
-        box("sidewalk", (220, 3, 0.2), (0, s * 6, 0.1), mat("concrete", "#9a978f", 0.9))
+        box("sidewalk", (220, 3, 0.2), (0, s * 6, 0.1), mat("concrete", "#a3a098", 0.9, detail="tiles"))
         box("curb", (220, 0.3, 0.25), (0, s * 4.55, 0.12), mat("curb", "#b4b1a8", 0.8))
     for i in range(-36, 37):
         box("dash", (1.6, 0.18, 0.02), (i * 3, 0.15, 0.065), mat("paint", "#e8c547", 0.6))
@@ -390,6 +564,18 @@ def build_town(cfg):
             tree(x - 1, -10.5, rng, 0.9)
         lamp(x + 3, 8.2, night)
         lamp(x - 4, -8.2, night)
+    for i, x in enumerate(range(-88, 35, 14)):
+        for sy, yy in ((1, 7.6), (-1, -7.6)):
+            box("mailpost", (0.12, 0.12, 1.1), (x + 2, yy, 0.75), mat("pole", "#5b4634", 0.9))
+            box("mailbox", (0.5, 0.35, 0.35), (x + 2, yy, 1.35), mat("mailbox", rng.choice(["#2f4f7a", "#7a2f2f", "#2e2e2e"]), 0.4, metal=0.5), bevel=0.08)
+        for bx in (-3.5, 3.5):
+            blob("bush", rng.uniform(0.7, 1.1), (x + bx, 11.4, 0.5), mat("bush", "#3f5f2e", 0.9), subdiv=2)
+            blob("bush", rng.uniform(0.7, 1.1), (x + 6 + bx, -11.4, 0.5), mat("bush", "#3f5f2e", 0.9), subdiv=2)
+        if i % 3 == 0:
+            cyl("hydrant", 0.22, 0.8, (x + 5, 5.0, 0.6), mat("hydrant", "#b8322a", 0.4), verts=12)
+            blob("hydrantcap", 0.24, (x + 5, 5.0, 1.0), mat("hydrant", "#b8322a", 0.4), subdiv=2)
+        if i % 3 == 1:
+            cyl("trashcan", 0.35, 1.0, (x - 2, -5.2, 0.7), mat("trash", "#3d4a3d", 0.5, metal=0.3), verts=12)
     # town hall at the end of the street (facing -x toward the street)
     th = mat("townhall", "#d8c39a", 0.8)
     box("th_base", (10, 22, 9), (62, 0, 4.5), th, bevel=0.1)
@@ -420,7 +606,7 @@ def build_town(cfg):
             bpy.context.collection.objects.link(o)
     # store with awning on the south side near the town hall
     store_col = "#6e3b33"
-    box("store", (14, 9, 6), (40, -16, 3), mat("brick", store_col, 0.9), bevel=0.05)
+    box("store", (14, 9, 6), (40, -16, 3), mat("brick", store_col, 0.9, detail="brick"), bevel=0.05)
     box("store_glass", (11, 0.15, 2.8), (40, -11.45, 1.9),
         mat("winlit", "#ffd27a", 0.4, "#ffc35a", 6.0) if night else mat("win", "#9fb8cc", 0.15, metal=0.2))
     for i in range(7):
@@ -488,9 +674,14 @@ def character(cid, look, expr, loc, facing_deg, pose="stand"):
         parts.append(a)
         parts.append(box("hand", (0.95 * U, 0.95 * U, 0.5 * U),
                          (sx * U, -1.9 * U if rx else 0, 3.6 * U if rx else 1.75 * U), skin, b))
-    head = box("head", (1.25 * U, 1.25 * U, 1.25 * U), (0, 0, 4.66 * U), skin, 0.12)
+    head = box("head", (1.25 * U, 1.25 * U, 1.25 * U), (0, 0, 4.66 * U), skin, 0.18)
     parts.append(head)
-    face_png = face_texture(expr, os.path.join(TEX_DIR, f"face_{cid}_{expr}.png"))
+    parts.append(box("neck", (0.6 * U, 0.6 * U, 0.3 * U), (0, 0, 4.05 * U), skin, 0.05))
+    shirt_png = shirt_texture(look, os.path.join(TEX_DIR, f"shirt_{cid}.png"))
+    parts.append(plane("shirtfront", 2 * U * 0.98, 2 * U * 0.98, (0, -0.5 * U - 0.004, 3 * U), (math.radians(90), 0, 0),
+                       image_mat(f"shirt_{cid}", shirt_png)))
+    face_png = face_texture(expr, os.path.join(TEX_DIR, f"face_{cid}_{expr}.png"), look.get("eyes", "#3b2414"),
+                            look.get("hair_style") in ("long", "curly"))
     parts.append(plane("face", 1.15 * U, 1.15 * U, (0, -0.63 * U - 0.005, 4.6 * U), (math.radians(90), 0, 0),
                        image_mat(f"face_{cid}_{expr}", face_png)))
     # hair
@@ -556,6 +747,24 @@ SPOTS = {"sidewalk": ((-36, 7.2, 0.2), 0), "porch": ((-35, 10.6, 0.35), 0), "str
          "townhall": ((52, 2, 0.07), 270), "store": ((38, -9.5, 0.2), 180)}
 
 
+def area_light(name, loc, target, energy, size, color=(1, 1, 1)):
+    L = bpy.data.lights.new(name, "AREA")
+    L.energy = energy
+    L.size = size
+    L.color = color
+    o = bpy.data.objects.new(name, L)
+    bpy.context.collection.objects.link(o)
+    o.location = loc
+    o.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+    return o
+
+
+def portrait_lights(x, y, z, warm=True):
+    head = (x, y, z + 4.6 * U)
+    area_light("key", (x - 1.6, y - 2.2, z + 2.6), head, 180, 1.6, (1.0, 0.9, 0.8) if warm else (0.85, 0.9, 1.0))
+    area_light("rim", (x + 1.4, y + 1.8, z + 2.8), head, 260, 1.0, (1.0, 0.75, 0.5) if warm else (0.6, 0.75, 1.0))
+
+
 def setup_shot(shot, cfg, rng):
     t = shot["type"]
     chars = cfg.get("characters", {})
@@ -566,12 +775,15 @@ def setup_shot(shot, cfg, rng):
         (x, y, z), face = SPOTS.get(spot, SPOTS["sidewalk"])
         # character faces the camera (camera sits at -y of the character, i.e. character faces -y)
         character(cid, chars[cid], expr, (x, y, z), 0)
+        portrait_lights(x, y, z, cfg.get("time") != "night")
         head = Vector((x, y, z + 4.66 * U))
         jitter = rng.uniform(-0.6, 0.6)
         if t == "closeup":
             camera((x + jitter, y - 2.6, z + 4.5 * U), head + Vector((0, 0, 0.05)), lens=50, dof_target=head, fstop=1.8)
         else:
-            camera((x + 1.0 + jitter, y - 4.3, z + 1.45), Vector((x, y, z + 1.15)), lens=35, dof_target=head, fstop=2.8)
+            low = rng.random() < 0.5
+            camera((x + 1.0 + jitter, y - 4.0, z + (0.6 if low else 1.45)), Vector((x, y, z + (1.5 if low else 1.15))),
+                   lens=32, dof_target=head, fstop=2.8)
     elif t == "two_shot":
         ids = [c for c in (shot.get("character"), shot.get("character2")) if c in chars][:2] or list(chars)[:2]
         x, y, z = 22, 1.5, 0.07
@@ -579,6 +791,7 @@ def setup_shot(shot, cfg, rng):
             character(ids[0], chars[ids[0]], expr, (x - 0.95, y, z), 55)
         if len(ids) >= 2:
             character(ids[1], chars[ids[1]], shot.get("expression2", "neutral"), (x + 0.95, y, z), -55)
+        portrait_lights(x, y, z, cfg.get("time") != "night")
         camera((x + 0.3, y - 4.6, z + 1.75), Vector((x, y, z + 1.55)), lens=40, dof_target=Vector((x, y, 1.6)), fstop=3.2)
     elif t == "poster":
         lines = [l.strip() for l in (shot.get("prop_text") or "MISSING|LAST SEEN TONIGHT").split("|") if l.strip()]
@@ -607,11 +820,14 @@ def setup_shot(shot, cfg, rng):
 def render_all(cfg, out_dir):
     os.makedirs(out_dir, exist_ok=True)
     os.makedirs(TEX_DIR, exist_ok=True)
+    global TIME
+    TIME = cfg.get("time", "dusk")
     rng = random.Random(cfg.get("seed", 7))
     sc = reset()
     world(cfg.get("time", "dusk"))
     lights(cfg.get("time", "dusk"))
     build_town(cfg)
+    compositor(sc, cfg.get("time", "dusk"))
     base = set(bpy.data.objects.keys())
     for shot in cfg["shots"]:
         out = os.path.join(out_dir, shot["id"] + ".png")
