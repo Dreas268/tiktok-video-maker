@@ -441,9 +441,13 @@ def build_town(cfg):
         o.scale = (1.6, 1, 1)
         o.data.materials.append(hill)
     hh = mat("hillhouse", "#c9c9d6", 0.8)
-    box("hillhouse", (6, 6, 5), (10, 135, 30), hh)
-    box("hilltower", (2.4, 2.4, 6), (12, 136, 34), hh)
-    box("hillwin", (0.9, 0.2, 1.1), (11.4, 131.9, 31), mat("winlit", "#ffd27a", 0.4, "#ffc35a", 12.0) if night else mat("win", "#9fb8cc", 0.15))
+    hz = 140 - 55 * 0.55 + math.sqrt(max(0, 55 ** 2 - 5 ** 2)) - 55   # top of the hill under the house
+    hz = 140 * 0 + (-55 * 0.55) + 55 - 0.6
+    box("hillhouse", (6, 6, 5), (10, 135, hz + 2.5), hh)
+    box("hilltower", (2.4, 2.4, 6), (12, 136, hz + 6), hh)
+    box("hillroof", (6.6, 6.6, 0.4), (10, 135, hz + 5.2), mat("roof#2f3a45", "#2f3a45", 0.8))
+    for wx, wz in ((8.6, hz + 2.8), (11.4, hz + 2.8), (12, hz + 7.2)):   # always lit: someone is up there
+        box("hillwin", (0.9, 0.2, 1.1), (wx, 131.9 if wz < hz + 6 else 134.75, wz), mat("hillwinlit", "#ffd27a", 0.4, "#ffb347", 10.0))
     for _ in range(40):
         px, py = rng.uniform(-120, 120), rng.uniform(40, 100)
         if abs(px - 10) < 18:
@@ -579,7 +583,7 @@ def setup_shot(shot, cfg, rng):
     elif t == "poster":
         lines = [l.strip() for l in (shot.get("prop_text") or "MISSING|LAST SEEN TONIGHT").split("|") if l.strip()]
         px = 10
-        poster(lines, (px, 4.77, 2.2), 0, photo=True, name=f"poster_{shot['id']}")
+        poster(lines, (px, 4.77, 2.2), 0, photo="MISSING" in lines[0].upper(), name=f"poster_{shot['id']}")
         camera((px + rng.uniform(-0.4, 0.4), 4.77 - 2.4, 2.25), Vector((px, 4.77, 2.2)), lens=45,
                dof_target=Vector((px, 4.77, 2.2)), fstop=2.2)
     elif t == "aerial":
@@ -591,13 +595,13 @@ def setup_shot(shot, cfg, rng):
     elif t == "house":
         camera((-32 + rng.uniform(-2, 2), 2.0, 1.8), Vector((-36, 16, 4)), lens=30)
     elif t == "hill_house":
-        camera((10, 30, 6), Vector((10, 135, 31)), lens=80)
+        camera((10, 30, 6), Vector((10, 135, 28)), lens=75)
     else:  # wide_street
         camera((-75, rng.uniform(-1.5, 1.5), 2.0), Vector((40, 0, 3.5)), lens=32)
     # extra posters on the poles for flavour, if the story has one
     if cfg.get("poster_text") and t != "poster":
         lines = [l.strip() for l in cfg["poster_text"].split("|") if l.strip()]
-        poster(lines, (10, 4.77, 2.2), 0, name="poster_bg")
+        poster(lines, (10, 4.77, 2.2), 0, photo="MISSING" in lines[0].upper(), name="poster_bg")
 
 
 def render_all(cfg, out_dir):
