@@ -360,7 +360,7 @@ def reset():
             sc.view_settings.view_transform = "Filmic"
         except Exception:  # noqa
             pass
-    sc.view_settings.exposure = {"dusk": 0.45, "night": 0.7, "day": 0.1}.get(TIME, 0.4)
+    sc.view_settings.exposure = {"dusk": 0.3, "night": 0.6, "day": -0.15}.get(TIME, 0.2)
     return sc
 
 
@@ -368,8 +368,8 @@ def compositor(sc, time):
     """Glow around lights + soft distance fog, done after rendering (cheap)."""
     try:
         sc.view_layers[0].use_pass_mist = True
-        sc.world.mist_settings.start = 18
-        sc.world.mist_settings.depth = 170
+        sc.world.mist_settings.start = 45 if time == "day" else 25
+        sc.world.mist_settings.depth = 230 if time == "day" else 180
         sc.world.mist_settings.falloff = "QUADRATIC"
         sc.use_nodes = True
         nt = sc.node_tree
@@ -382,24 +382,37 @@ def compositor(sc, time):
                                        "day": (0.75, 0.82, 0.92, 1)}.get(time, (0.9, 0.6, 0.5, 1))
         mul = nt.nodes.new("CompositorNodeMath")
         mul.operation = "MULTIPLY"
-        mul.inputs[1].default_value = 0.55 if time != "night" else 0.7
+        mul.inputs[1].default_value = {"day": 0.15, "dusk": 0.3, "night": 0.45}.get(time, 0.3)
         nt.links.new(rl.outputs["Mist"], mul.inputs[0])
         nt.links.new(mul.outputs[0], fog.inputs[0])
         nt.links.new(rl.outputs["Image"], fog.inputs[1])
         glare = nt.nodes.new("CompositorNodeGlare")
         glare.glare_type = "FOG_GLOW"
         glare.quality = "MEDIUM"
-        glare.threshold = 0.9
+        glare.threshold = {"day": 3.0, "dusk": 1.6, "night": 0.8}.get(time, 1.5)
         glare.size = 8
-        glare.mix = -0.55
+        glare.mix = {"day": -0.85, "dusk": -0.7, "night": -0.55}.get(time, -0.7)
         nt.links.new(fog.outputs[0], glare.inputs[0])
         cb = nt.nodes.new("CompositorNodeColorBalance")     # warm highlights, cool shadows
         cb.correction_method = "LIFT_GAMMA_GAIN"
         cb.lift = (0.97, 0.99, 1.04)
         cb.gain = (1.04, 1.0, 0.95)
         nt.links.new(glare.outputs[0], cb.inputs[1])
+        hs = nt.nodes.new("CompositorNodeHueSat")           # punchy toy-town colours
+        try:
+            hs.inputs["Saturation"].default_value = {"day": 1.35, "dusk": 1.15, "night": 1.05}.get(time, 1.15)
+            hs.inputs["Value"].default_value = 1.0
+        except Exception:  # noqa
+            pass
+        nt.links.new(cb.outputs[0], hs.inputs["Image"] if "Image" in hs.inputs else hs.inputs[1])
+        bc = nt.nodes.new("CompositorNodeBrightContrast")
+        try:
+            bc.inputs["Contrast"].default_value = 12 if time == "day" else 6
+        except Exception:  # noqa
+            pass
+        nt.links.new(hs.outputs[0], bc.inputs["Image"] if "Image" in bc.inputs else bc.inputs[0])
         out = nt.nodes.new("CompositorNodeComposite")
-        nt.links.new(cb.outputs[0], out.inputs[0])
+        nt.links.new(bc.outputs[0], out.inputs[0])
     except Exception as ex:  # noqa
         print("[town3d] compositor skipped:", ex)
 
@@ -450,8 +463,8 @@ def lights(time):
         sun.color = (1.0, 0.62, 0.38)
         o.rotation_euler = (math.radians(76), 0, math.radians(25))
     else:
-        sun.energy = 3.5
-        sun.color = (1.0, 0.96, 0.9)
+        sun.energy = 4.0
+        sun.color = (1.0, 0.95, 0.86)
         o.rotation_euler = (math.radians(50), 0, math.radians(30))
     sun.angle = math.radians(3)
     fill = bpy.data.lights.new("fill", "SUN")       # soft cool fill so shadows aren't black
