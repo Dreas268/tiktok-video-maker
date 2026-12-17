@@ -1,0 +1,21 @@
+{
+  "town": "Bell Hollow", "time": "dusk", "seed": 7, "store_name": "HOLLOW HARDWARE",
+  "poster_text": "MISSING|ELI, 34|LAST SEEN FRIDAY|BELL HOLLOW",
+  "characters": {
+    "mara": {"skin": "#e0b48a", "hair": "#a8441f", "hair_style": "long", "shirt": "#b45f6d", "pants": "#4a5f7a"},
+    "owen": {"skin": "#c68e64", "hair": "#6b3a1e", "hair_style": "messy", "shirt": "#7a9a2e", "pants": "#3b4a6b", "hood": true},
+    "gus":  {"skin": "#8d5a3b", "hair": "#9a9a9a", "hair_style": "curly", "shirt": "#7a3a2e", "pants": "#3a3a3a"}
+  },
+  "shots": [
+    {"id": "a_closeup", "type": "closeup", "character": "owen", "expression": "shocked"},
+    {"id": "b_poster", "type": "poster", "prop_text": "MISSING|ELI, 34|LAST SEEN FRIDAY|BELL HOLLOW"},
+    {"id": "c_wide", "type": "wide_street"},
+    {"id": "d_townhall", "type": "town_hall"},
+    {"id": "e_medium", "type": "medium", "character": "mara", "expression": "worried"},
+    {"id": "f_two", "type": "two_shot", "character": "gus", "character2": "mara", "expression": "suspicious", "expression2": "scared"},
+    {"id": "g_store", "type": "store"},
+    {"id": "h_hill", "type": "hill_house"},
+    {"id": "i_aerial", "type": "aerial"},
+    {"id": "j_house", "type": "house"}
+  ]
+}
