@@ -8,6 +8,10 @@ on:
         description: "next = make the next part, lookbook = test pictures only"
         required: false
         default: "next"
+      parts:
+        description: "How many parts to make this run (1-5)"
+        required: false
+        default: "1"
       time:
         description: "Lookbook only: dusk, night or day"
         required: false
@@ -37,7 +41,10 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg espeak-ng libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 > /dev/null
-          pip install --quiet -r requirements-3d.txt
+          python -m venv /tmp/bpyenv
+          /tmp/bpyenv/bin/pip install --quiet -r requirements-3d.txt
+          echo "BPY_PYTHON=/tmp/bpyenv/bin/python" >> "$GITHUB_ENV"
+          pip install --quiet pillow numpy
           if [ "${{ github.event.inputs.mode }}" != "lookbook" ]; then
             pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
             pip install --quiet -r requirements.txt
@@ -57,7 +64,7 @@ jobs:
           TIME: ${{ github.event.inputs.time }}
         run: |
           python -c "import json,os;c=json.load(open('series/lookbook.json'));c['time']=os.environ.get('TIME') or 'dusk';json.dump(c,open('lb.json','w'))"
-          mkdir -p out && python town3d.py lb.json out
+          mkdir -p out && /tmp/bpyenv/bin/python town3d.py lb.json out
           cd out && python -c "
           import glob; from PIL import Image
           ims=[Image.open(p).convert('RGB').resize((432,768)) for p in sorted(glob.glob('*.png'))]
@@ -69,6 +76,7 @@ jobs:
         if: github.event.inputs.mode != 'lookbook'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PARTS_PER_RUN: ${{ github.event.inputs.parts || '1' }}
         run: python series.py
 
       - name: Publish

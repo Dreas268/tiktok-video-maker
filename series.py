@@ -55,6 +55,8 @@ a town hall with a flagpole, a hardware/general store, telephone poles where pos
 a lonely house on the hill, sidewalks, porches, a crosswalk. Time of day: dusk or night.
 
 RULES
+- Invent an ORIGINAL town name and an ORIGINAL central mystery. Do NOT use "Bell Hollow", missing posters
+  as the main idea, or any names from the example below - the example only shows the format.
 - Original, PG-13, cozy-creepy MYSTERY. No gore, no violence shown, no weapons, no harm to children,
   no real people, no brands. Anyone who goes missing is an adult. Keep it eerie, not graphic.
 - Told in third person by a calm, tense narrator ("In this town, the posters go up the night before...").
@@ -69,7 +71,7 @@ joined in order, must equal the script exactly). For each shot choose:
 - "type": one of {types}
   (closeup/medium need "character"; two_shot needs "character" and "character2"; poster needs "prop_text")
 - "expression" (and "expression2" for two_shot): one of {expr}
-- "prop_text" for poster: 2-4 short lines separated by "|" (e.g. "MISSING|ELI WARD, 34|LAST SEEN FRIDAY")
+- "prop_text" for poster: 2-4 short lines separated by "|" for a notice/flyer/sign that is a clue in YOUR story
 Mix shot types like a film: start with something striking, use closeups for reactions, posters for clues.
 
 CHARACTER LOOKS: for each character give skin (hex), hair (hex), hair_style (one of {hair}),
@@ -78,19 +80,19 @@ shirt (hex), pants (hex), and optional hood true/false. Make them easy to tell a
 Return ONLY JSON in a ```json block:
 ```json
 {{
- "title": "The Bell Hollow Posters",
- "town": "Bell Hollow",
+ "title": "<STORY TITLE>",
+ "town": "<ORIGINAL TOWN NAME>",
  "time": "dusk",
- "store_name": "HOLLOW HARDWARE",
- "poster_text": "MISSING|ELI WARD, 34|LAST SEEN FRIDAY",
- "characters": {{"mara": {{"name": "Mara", "role": "the new mail carrier", "skin": "#e0b48a", "hair": "#a8441f",
+ "store_name": "<SHOP NAME IN CAPS>",
+ "poster_text": "<LINE 1>|<LINE 2>|<LINE 3>",
+ "characters": {{"<id>": {{"name": "<Name>", "role": "<role in town>", "skin": "#e0b48a", "hair": "#a8441f",
                  "hair_style": "long", "shirt": "#b45f6d", "pants": "#4a5f7a", "hood": false}}}},
  "parts": [
-  {{"part": 1, "title": "The Posters", "hook_text": "THE POSTERS WENT UP BEFORE HE VANISHED",
-    "script": "...", "caption": "Who put up the poster? Part 2 tomorrow",
+  {{"part": 1, "title": "<part title>", "hook_text": "<MAX 8 WORDS, CAPS>",
+    "script": "<190-215 words>", "caption": "<debate question, max 100 chars>",
     "hashtags": "#mystery #storytime #series",
-    "shots": [{{"text": "...", "type": "poster", "prop_text": "MISSING|ELI WARD, 34|LAST SEEN FRIDAY"}},
-              {{"text": "...", "type": "closeup", "character": "mara", "expression": "shocked"}}]}}
+    "shots": [{{"text": "<script piece>", "type": "poster", "prop_text": "<LINE 1>|<LINE 2>"}},
+              {{"text": "<script piece>", "type": "closeup", "character": "<id>", "expression": "shocked"}}]}}
  ]
 }}
 ```
@@ -188,7 +190,8 @@ def make_part(bible, n, sdir):
     os.makedirs(work, exist_ok=True)
     save(cfg_path, cfg)
     log(f"rendering {len(cfg['shots'])} 3D shots for part {n}")
-    subprocess.run([sys.executable, os.path.join(HERE, "town3d.py"), cfg_path, shots_dir], check=True)
+    py3d = os.environ.get("BPY_PYTHON") or sys.executable
+    subprocess.run([py3d, os.path.join(HERE, "town3d.py"), cfg_path, shots_dir], check=True)
 
     import render as R
     last = n == PARTS
