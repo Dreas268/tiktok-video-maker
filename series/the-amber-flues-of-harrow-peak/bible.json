@@ -1,0 +1,488 @@
+{
+ "title": "The Amber Flues of Harrow Peak",
+ "town": "Harrow Peak",
+ "time": "day",
+ "store_name": "FINCH HARDWARE & PROVISIONS",
+ "poster_text": "TOWN SAFETY ADVISORY|ALL UNPERMITTED ATTIC WORK FORBIDDEN|BY HARROW PEAK COUNCIL",
+ "characters": {
+  "clara": {
+   "name": "Clara Hayes",
+   "role": "Deputy Sheriff",
+   "skin": "#e0b48a",
+   "hair": "#3d2314",
+   "hair_style": "short",
+   "shirt": "#8a6747",
+   "pants": "#2b3339",
+   "hood": false
+  },
+  "walter": {
+   "name": "Walter Finch",
+   "role": "General Store Owner",
+   "skin": "#f1cbb0",
+   "hair": "#a0a0a0",
+   "hair_style": "bald",
+   "shirt": "#2c4c3b",
+   "pants": "#4a4238",
+   "hood": false
+  },
+  "evelyn": {
+   "name": "Evelyn Stone",
+   "role": "Town Archivist",
+   "skin": "#d49b72",
+   "hair": "#1c1917",
+   "hair_style": "curly",
+   "shirt": "#873e3e",
+   "pants": "#1e293b",
+   "hood": false
+  },
+  "thomas": {
+   "name": "Thomas Vance",
+   "role": "Former Town Surveyor",
+   "skin": "#c68642",
+   "hair": "#5c4033",
+   "hair_style": "messy",
+   "shirt": "#3b4252",
+   "pants": "#2e3440",
+   "hood": true
+  }
+ },
+ "parts": [
+  {
+   "part": 1,
+   "title": "The Light in the Eaves",
+   "hook_text": "AN AMBER LIGHT MEANS THREE DAYS LEFT",
+   "script": "In Harrow Peak, an amber light in your attic means you have three days left. Deputy Clara Hayes knew the superstition by heart, but she had never seen it happen with her own eyes until dusk settled over Main Street. High above Finch Hardware and Provisions, behind the dusty round window beneath the eaves, a warm golden glow cut through the autumn fog. On the front porch below, old Walter Finch stood motionless with a broom in his trembling hands, sweeping clean wooden boards over and over. When Clara hurried up the sidewalk to question him, Walter would not meet her gaze. He simply pointed his calloused thumb toward the counter inside, where a heavy brass key sat beside the register, cold and ancient. Stamped along its tarnished shaft was a single number: nineteen seventy-four. Walter whispered that the key had appeared while he was restocking nails, dropped from an empty ceiling. Before Clara could draw her radio, a distinct thud echoed directly above them. Clara stepped backward off the porch, looking up toward the eaves. Standing behind the glass, partially hidden behind the amber flame, a dark silhouette was staring down into the crosswalk.",
+   "caption": "Would you unlock the attic door, or pack your bags immediately?",
+   "hashtags": "#mystery #storytime #series #harrowpeak #spooky",
+   "shots": [
+    {
+     "text": "In Harrow Peak, an amber light in your attic means you have three days left.",
+     "type": "wide_street",
+     "expression": "worried"
+    },
+    {
+     "text": "Deputy Clara Hayes knew the superstition by heart, but she had never seen it happen with her own eyes until dusk settled over Main Street.",
+     "type": "medium",
+     "expression": "worried",
+     "character": "clara"
+    },
+    {
+     "text": "High above Finch Hardware and Provisions, behind the dusty round window beneath the eaves, a warm golden glow cut through the autumn fog.",
+     "type": "store",
+     "expression": "worried"
+    },
+    {
+     "text": "On the front porch below, old Walter Finch stood motionless with a broom in his trembling hands, sweeping clean wooden boards over and over.",
+     "type": "medium",
+     "expression": "scared",
+     "character": "walter"
+    },
+    {
+     "text": "When Clara hurried up the sidewalk to question him, Walter would not meet her gaze.",
+     "type": "two_shot",
+     "expression": "suspicious",
+     "character": "clara",
+     "character2": "walter",
+     "expression2": "worried"
+    },
+    {
+     "text": "He simply pointed his calloused thumb toward the counter inside, where a heavy brass key sat beside the register, cold and ancient.",
+     "type": "store",
+     "expression": "worried"
+    },
+    {
+     "text": "Stamped along its tarnished shaft was a single number: nineteen seventy-four.",
+     "type": "poster",
+     "expression": "worried",
+     "prop_text": "BRASS KEY FOUND|ROOM 4 ATTIC|YEAR 1974"
+    },
+    {
+     "text": "Walter whispered that the key had appeared while he was restocking nails, dropped from an empty ceiling.",
+     "type": "closeup",
+     "expression": "scared",
+     "character": "walter"
+    },
+    {
+     "text": "Before Clara could draw her radio, a distinct thud echoed directly above them.",
+     "type": "closeup",
+     "expression": "shocked",
+     "character": "clara"
+    },
+    {
+     "text": "Clara stepped backward off the porch, looking up toward the eaves.",
+     "type": "medium",
+     "expression": "suspicious",
+     "character": "clara"
+    },
+    {
+     "text": "Standing behind the glass, partially hidden behind the amber flame, a dark silhouette was staring down into the crosswalk.",
+     "type": "store",
+     "expression": "worried"
+    }
+   ]
+  },
+  {
+   "part": 2,
+   "title": "The Surveyor's Lamp",
+   "hook_text": "THEY FOUND THE SECRET TUNNEL BLUEPRINT",
+   "script": "Previously: An amber attic light and mystery key appeared at Walter's store. Clara refused to wait for backup. Taking the stairs two at a time, she forced open the padlocked attic door, finding Town Archivist Evelyn Stone already kneeling beside a beam. Evelyn had sneaked in through the rear fire escape, clutching her historic maps of Harrow Peak. The attic itself was freezing, smelling of ozone and wet limestone. Resting on a workbench was a vintage brass surveyor's lamp, burning brightly without any oil or wick. Beneath the lantern lay an unrolled municipal blueprint from nineteen seventy-four, charting secret tunnels beneath Main Street. Six buildings were circled in faded crimson ink. Four of those properties belonged to residents who had mysteriously abandoned town during the past month. The fifth marked circle was Finch Hardware, where they currently stood. Clara traced the red lines toward the sixth circle, but Evelyn seized her wrist in sudden terror. Outside, a sharp metallic screech cut through the dusk. Down in the square, the Town Hall flagpole was whipping back and forth against the twilight sky. From the high cupola above the council roof, a second amber beacon blazed into the darkness.",
+   "caption": "Is someone setting these fires, or is the town cursed?",
+   "hashtags": "#mystery #storytime #series #suspense #creepytown",
+   "shots": [
+    {
+     "text": "Previously: An amber attic light and mystery key appeared at Walter's store.",
+     "type": "aerial",
+     "expression": "worried"
+    },
+    {
+     "text": "Clara refused to wait for backup.",
+     "type": "closeup",
+     "expression": "angry",
+     "character": "clara"
+    },
+    {
+     "text": "Taking the stairs two at a time, she forced open the padlocked attic door, finding Town Archivist Evelyn Stone already kneeling beside a beam.",
+     "type": "medium",
+     "expression": "scared",
+     "character": "evelyn"
+    },
+    {
+     "text": "Evelyn had sneaked in through the rear fire escape, clutching her historic maps of Harrow Peak.",
+     "type": "two_shot",
+     "expression": "suspicious",
+     "character": "clara",
+     "character2": "evelyn",
+     "expression2": "worried"
+    },
+    {
+     "text": "The attic itself was freezing, smelling of ozone and wet limestone.",
+     "type": "house",
+     "expression": "worried"
+    },
+    {
+     "text": "Resting on a workbench was a vintage brass surveyor's lamp, burning brightly without any oil or wick.",
+     "type": "closeup",
+     "expression": "shocked",
+     "character": "clara"
+    },
+    {
+     "text": "Beneath the lantern lay an unrolled municipal blueprint from nineteen seventy-four, charting secret tunnels beneath Main Street.",
+     "type": "poster",
+     "expression": "worried",
+     "prop_text": "HARROW PEAK SURVEY|MINING TUNNELS 1974|RESTRICTED ACCESS"
+    },
+    {
+     "text": "Six buildings were circled in faded crimson ink.",
+     "type": "closeup",
+     "expression": "scared",
+     "character": "evelyn"
+    },
+    {
+     "text": "Four of those properties belonged to residents who had mysteriously abandoned town during the past month.",
+     "type": "two_shot",
+     "expression": "shocked",
+     "character": "clara",
+     "character2": "evelyn",
+     "expression2": "scared"
+    },
+    {
+     "text": "The fifth marked circle was Finch Hardware, where they currently stood.",
+     "type": "store",
+     "expression": "worried"
+    },
+    {
+     "text": "Clara traced the red lines toward the sixth circle, but Evelyn seized her wrist in sudden terror.",
+     "type": "two_shot",
+     "expression": "scared",
+     "character": "clara",
+     "character2": "evelyn",
+     "expression2": "scared"
+    },
+    {
+     "text": "Outside, a sharp metallic screech cut through the dusk.",
+     "type": "wide_street",
+     "expression": "worried"
+    },
+    {
+     "text": "Down in the square, the Town Hall flagpole was whipping back and forth against the twilight sky.",
+     "type": "town_hall",
+     "expression": "worried"
+    },
+    {
+     "text": "From the high cupola above the council roof, a second amber beacon blazed into the darkness.",
+     "type": "aerial",
+     "expression": "worried"
+    }
+   ]
+  },
+  {
+   "part": 3,
+   "title": "The Stolen Records",
+   "hook_text": "THE STOLEN TOWN ARCHIVES REAPPEAR OUTSIDE",
+   "script": "Previously: A blueprint revealed secret tunnels just as Town Hall ignited. Clara and Evelyn rushed across the asphalt toward Town Hall, their flashlights slicing through thickening mist. The front double doors hung wide open, banging rhythmically against the stone foyer walls. Inside, the municipal basement was wrecked. Steel filing cabinets stood pulled open, their folders emptied onto the floor like drifted snow. Evelyn dropped to her knees, frantically sifting through records, and let out a horrified gasp. The archival registers for the entire decade of nineteen seventy-four had been cleanly sliced out with a razor blade. Heavy footsteps crunched on the gravel outside. Clara raised her flashlight, illuminating a hunched figure emerging from behind the telephone pole. It was Thomas Vance, the reclusive surveyor from the house on the hill, his dark jacket damp with dew. Under his arm, Thomas carried the missing registry pages, stained with soot. He did not run. Instead, he stepped into the porch light and tossed the pages at Clara's feet. Thomas warned them that nobody was going missing against their will—the residents were fleeing before the ground opened up. The lights were not hauntings, he rasped; they were warning signals from deep underground.",
+   "caption": "Can Thomas Vance be trusted, or is he behind it all?",
+   "hashtags": "#mystery #storytime #series #investigation #thriller",
+   "shots": [
+    {
+     "text": "Previously: A blueprint revealed secret tunnels just as Town Hall ignited.",
+     "type": "town_hall",
+     "expression": "worried"
+    },
+    {
+     "text": "Clara and Evelyn rushed across the asphalt toward Town Hall, their flashlights slicing through thickening mist.",
+     "type": "wide_street",
+     "expression": "worried"
+    },
+    {
+     "text": "The front double doors hung wide open, banging rhythmically against the stone foyer walls.",
+     "type": "town_hall",
+     "expression": "worried"
+    },
+    {
+     "text": "Inside, the municipal basement was wrecked.",
+     "type": "house",
+     "expression": "worried"
+    },
+    {
+     "text": "Steel filing cabinets stood pulled open, their folders emptied onto the floor like drifted snow.",
+     "type": "closeup",
+     "expression": "shocked",
+     "character": "clara"
+    },
+    {
+     "text": "Evelyn dropped to her knees, frantically sifting through records, and let out a horrified gasp.",
+     "type": "closeup",
+     "expression": "scared",
+     "character": "evelyn"
+    },
+    {
+     "text": "The archival registers for the entire decade of nineteen seventy-four had been cleanly sliced out with a razor blade.",
+     "type": "poster",
+     "expression": "worried",
+     "prop_text": "MUNICIPAL CENSUS|DEPT OF RECORDS|PAGES REMOVED"
+    },
+    {
+     "text": "Heavy footsteps crunched on the gravel outside.",
+     "type": "medium",
+     "expression": "worried",
+     "character": "evelyn"
+    },
+    {
+     "text": "Clara raised her flashlight, illuminating a hunched figure emerging from behind the telephone pole.",
+     "type": "wide_street",
+     "expression": "worried"
+    },
+    {
+     "text": "It was Thomas Vance, the reclusive surveyor from the house on the hill, his dark jacket damp with dew.",
+     "type": "medium",
+     "expression": "neutral",
+     "character": "thomas"
+    },
+    {
+     "text": "Under his arm, Thomas carried the missing registry pages, stained with soot.",
+     "type": "closeup",
+     "expression": "suspicious",
+     "character": "thomas"
+    },
+    {
+     "text": "He did not run.",
+     "type": "closeup",
+     "expression": "suspicious",
+     "character": "clara"
+    },
+    {
+     "text": "Instead, he stepped into the porch light and tossed the pages at Clara's feet.",
+     "type": "two_shot",
+     "expression": "neutral",
+     "character": "thomas",
+     "character2": "clara",
+     "expression2": "shocked"
+    },
+    {
+     "text": "Thomas warned them that nobody was going missing against their will—the residents were fleeing before the ground opened up.",
+     "type": "closeup",
+     "expression": "worried",
+     "character": "thomas"
+    },
+    {
+     "text": "The lights were not hauntings, he rasped; they were warning signals from deep underground.",
+     "type": "two_shot",
+     "expression": "scared",
+     "character": "clara",
+     "character2": "evelyn",
+     "expression2": "scared"
+    }
+   ]
+  },
+  {
+   "part": 4,
+   "title": "The Oath of Nineteen Seventy-Four",
+   "hook_text": "THE GROUND UNDER HARROW PEAK BURNS",
+   "script": "Previously: Thomas Vance returned the stolen archives, warning of an underground threat. Standing beneath the Town Hall portico, Thomas smoothed out the charred pages across the railing. In nineteen seventy-four, the original mining hollows beneath Harrow Peak caught fire, burning unseen for decades. To prevent sudden ground collapse, town founders engineered copper release flues connecting subterranean shafts directly into specific attics across Main Street. Whenever pressure mounted dangerously, the brass lamps ignited automatically to burn off excess methane. Walter Finch suddenly appeared from across the crosswalk, panting heavily while gripping an iron wrench. Walter admitted the older generation took an oath of silence, quietly evacuating families whenever their flue lamps activated, letting the subterranean heat disperse before anyone returned. But something had gone catastrophically wrong tonight. All five subsidiary vents had fired at once, meaning the subterranean pressure was surging uncontrollably toward the central exhaust. Clara asked where the main conduit led. Thomas pointed a shaking finger upward through the dark, toward the lonely house towering on the barren hill. A low rumble vibrated through the sidewalk concrete beneath their boots. Right on cue, the colossal gable window atop the hill house exploded in blinding amber flame, illuminating the entire valley.",
+   "caption": "Would you have kept the town's fifty-year secret?",
+   "hashtags": "#mystery #storytime #series #cliffhanger #secrets",
+   "shots": [
+    {
+     "text": "Previously: Thomas Vance returned the stolen archives, warning of an underground threat.",
+     "type": "aerial",
+     "expression": "worried"
+    },
+    {
+     "text": "Standing beneath the Town Hall portico, Thomas smoothed out the charred pages across the railing.",
+     "type": "medium",
+     "expression": "neutral",
+     "character": "thomas"
+    },
+    {
+     "text": "In nineteen seventy-four, the original mining hollows beneath Harrow Peak caught fire, burning unseen for decades.",
+     "type": "poster",
+     "expression": "worried",
+     "prop_text": "MINE SHUTDOWN 1974|COAL SEAM HAZARD|EVACUATION DRILL"
+    },
+    {
+     "text": "To prevent sudden ground collapse, town founders engineered copper release flues connecting subterranean shafts directly into specific attics across Main Street.",
+     "type": "two_shot",
+     "expression": "neutral",
+     "character": "thomas",
+     "character2": "clara",
+     "expression2": "shocked"
+    },
+    {
+     "text": "Whenever pressure mounted dangerously, the brass lamps ignited automatically to burn off excess methane.",
+     "type": "closeup",
+     "expression": "shocked",
+     "character": "evelyn"
+    },
+    {
+     "text": "Walter Finch suddenly appeared from across the crosswalk, panting heavily while gripping an iron wrench.",
+     "type": "medium",
+     "expression": "scared",
+     "character": "walter"
+    },
+    {
+     "text": "Walter admitted the older generation took an oath of silence, quietly evacuating families whenever their flue lamps activated, letting the subterranean heat disperse before anyone returned.",
+     "type": "closeup",
+     "expression": "sad",
+     "character": "walter"
+    },
+    {
+     "text": "But something had gone catastrophically wrong tonight.",
+     "type": "two_shot",
+     "expression": "worried",
+     "character": "walter",
+     "character2": "thomas",
+     "expression2": "worried"
+    },
+    {
+     "text": "All five subsidiary vents had fired at once, meaning the subterranean pressure was surging uncontrollably toward the central exhaust.",
+     "type": "closeup",
+     "expression": "scared",
+     "character": "evelyn"
+    },
+    {
+     "text": "Clara asked where the main conduit led.",
+     "type": "closeup",
+     "expression": "worried",
+     "character": "clara"
+    },
+    {
+     "text": "Thomas pointed a shaking finger upward through the dark, toward the lonely house towering on the barren hill.",
+     "type": "medium",
+     "expression": "scared",
+     "character": "thomas"
+    },
+    {
+     "text": "A low rumble vibrated through the sidewalk concrete beneath their boots.",
+     "type": "wide_street",
+     "expression": "worried"
+    },
+    {
+     "text": "Right on cue, the colossal gable window atop the hill house exploded in blinding amber flame, illuminating the entire valley.",
+     "type": "hill_house",
+     "expression": "worried"
+    }
+   ]
+  },
+  {
+   "part": 5,
+   "title": "The Master Valve",
+   "hook_text": "ONE FINAL VALVE BEFORE THE COLLAPSE",
+   "script": "Previously: The vents overloaded as the hill house erupted into amber flame. The four of them scrambled up the rocky incline toward the isolated summit. Inside the hill house, the air was scorching, filled with the roar of forced drafts. In the center of the rotting parlor stood a towering iron valve station, wrapped in glowing copper pipes that plunged deep into bedrock. Thomas and Walter jammed their wrenches into the rusted manual wheel, straining together against fifty years of corrosion. Clara and Evelyn threw their weight beside them, muscles aching as the metal squealed in protest. With a deafening hiss of steam, the valve finally yielded, turning a quarter rotation until the internal pressure equalized. Down across the darkened valley, the amber attic lamps along Main Street sputtered and extinguished one by one. The subterranean fire had been safely diverted into the high stone chimney, saving Harrow Peak from collapsing inward. As silence settled over the misty ridge, Walter sank to the floor in relief, and Evelyn wept softly against the brickwork. Clara stepped onto the hill porch, looking down upon the peaceful town. But in the pitch-black distance, right inside Clara's own dark bedroom window, a small blue flame quietly sparked to life.",
+   "caption": "What does the blue flame in Clara's window mean?",
+   "hashtags": "#mystery #storytime #series #ending #plotTwist",
+   "shots": [
+    {
+     "text": "Previously: The vents overloaded as the hill house erupted into amber flame.",
+     "type": "hill_house",
+     "expression": "worried"
+    },
+    {
+     "text": "The four of them scrambled up the rocky incline toward the isolated summit.",
+     "type": "wide_street",
+     "expression": "worried"
+    },
+    {
+     "text": "Inside the hill house, the air was scorching, filled with the roar of forced drafts.",
+     "type": "house",
+     "expression": "worried"
+    },
+    {
+     "text": "In the center of the rotting parlor stood a towering iron valve station, wrapped in glowing copper pipes that plunged deep into bedrock.",
+     "type": "poster",
+     "expression": "worried",
+     "prop_text": "MAIN RELIEF STATION|DANGER HIGH PRESSURE|DO NOT LOCK"
+    },
+    {
+     "text": "Thomas and Walter jammed their wrenches into the rusted manual wheel, straining together against fifty years of corrosion.",
+     "type": "two_shot",
+     "expression": "angry",
+     "character": "thomas",
+     "character2": "walter",
+     "expression2": "worried"
+    },
+    {
+     "text": "Clara and Evelyn threw their weight beside them, muscles aching as the metal squealed in protest.",
+     "type": "two_shot",
+     "expression": "angry",
+     "character": "clara",
+     "character2": "evelyn",
+     "expression2": "scared"
+    },
+    {
+     "text": "With a deafening hiss of steam, the valve finally yielded, turning a quarter rotation until the internal pressure equalized.",
+     "type": "house",
+     "expression": "worried"
+    },
+    {
+     "text": "Down across the darkened valley, the amber attic lamps along Main Street sputtered and extinguished one by one.",
+     "type": "aerial",
+     "expression": "worried"
+    },
+    {
+     "text": "The subterranean fire had been safely diverted into the high stone chimney, saving Harrow Peak from collapsing inward.",
+     "type": "town_hall",
+     "expression": "worried"
+    },
+    {
+     "text": "As silence settled over the misty ridge, Walter sank to the floor in relief, and Evelyn wept softly against the brickwork.",
+     "type": "two_shot",
+     "expression": "happy",
+     "character": "walter",
+     "character2": "evelyn",
+     "expression2": "sad"
+    },
+    {
+     "text": "Clara stepped onto the hill porch, looking down upon the peaceful town.",
+     "type": "closeup",
+     "expression": "neutral",
+     "character": "clara"
+    },
+    {
+     "text": "But in the pitch-black distance, right inside Clara's own dark bedroom window, a small blue flame quietly sparked to life.",
+     "type": "house",
+     "expression": "worried"
+    }
+   ]
+  }
+ ]
+}
