@@ -1,0 +1,421 @@
+{
+ "title": "The Glass Bell Man",
+ "town": "Whisper Creek",
+ "time": "dusk",
+ "store_name": "BARLOW'S SUNDRIES",
+ "poster_text": "LOST ITEM|SMALL BRASS BELL|REWARD",
+ "characters": {
+  "leo": {
+   "name": "Leo Vance",
+   "role": "Night Dispatcher",
+   "skin": "#e0b48a",
+   "hair": "#2c221e",
+   "hair_style": "short",
+   "shirt": "#2e4a62",
+   "pants": "#1f2a36",
+   "hood": false
+  },
+  "martha": {
+   "name": "Martha Gable",
+   "role": "Hardware Owner",
+   "skin": "#f2d3b1",
+   "hair": "#a38260",
+   "hair_style": "short",
+   "shirt": "#7a3e3e",
+   "pants": "#3d3d3d",
+   "hood": false
+  },
+  "sam": {
+   "name": "Sam Briggs",
+   "role": "Postmaster",
+   "skin": "#c69268",
+   "hair": "#d4af37",
+   "hair_style": "messy",
+   "shirt": "#4c6e5d",
+   "pants": "#2b3b32",
+   "hood": true
+  }
+ },
+ "parts": [
+  {
+   "part": 1,
+   "title": "The Ringing on Maple",
+   "hook_text": "NOBODY RINGS THE BELL AFTER MIDNIGHT.",
+   "script": "In Whisper Creek, every single window shuts tight the moment the cold autumn wind begins to carry the sound of ringing glass. We all know the rule, but tonight Leo Vance heard it right outside his dispatch window. A sharp, clear chime that vibrated right through the wooden sill. He pulled his heavy wool jacket tight around his shoulders and stepped out onto the empty sidewalk. The streetlamps flickered and died one by one, plunging the main avenue into absolute darkness. Only the neon sign of BARLOW'S SUNDRIES cast a sickly green glow over the pavement. Leo walked past the locked hardware store and paused by the telephone pole where town announcements usually hang. Pinned right in the center was a brand new flyer that definitely was not there an hour ago. It was printed on thick, heavy parchment paper with no ink stamp from the town hall. The bold message at the top read 'LOST ITEM, SMALL BRASS BELL, REWARD'. Right underneath those words was an exact map coordinate pointing straight to the abandoned house sitting high upon the lonely hill. Leo stared at the strange paper while a cold mist began to roll down from the timberline. Suddenly, a bright flash of light flickered from the dark windows of the hilltop house, pulsing three slow times in exact rhythm with the glass chime he had heard.",
+   "caption": "Would you walk up that hill alone?",
+   "hashtags": "#mystery #storytime #whispercreek",
+   "shots": [
+    {
+     "text": "In Whisper Creek, every single window shuts tight the moment the cold autumn wind begins to carry the sound of ringing glass.",
+     "type": "wide_street",
+     "expression": "worried"
+    },
+    {
+     "text": "We all know the rule, but tonight Leo Vance heard it right outside his dispatch window.",
+     "type": "closeup",
+     "expression": "worried",
+     "character": "leo"
+    },
+    {
+     "text": "A sharp, clear chime that vibrated right through the wooden sill.",
+     "type": "medium",
+     "expression": "worried",
+     "character": "leo"
+    },
+    {
+     "text": "He pulled his heavy wool jacket tight around his shoulders and stepped out onto the empty sidewalk.",
+     "type": "town_hall",
+     "expression": "worried"
+    },
+    {
+     "text": "The streetlamps flickered and died one by one, plunging the main avenue into absolute darkness.",
+     "type": "wide_street",
+     "expression": "worried"
+    },
+    {
+     "text": "Only the neon sign of BARLOW'S SUNDRIES cast a sickly green glow over the pavement.",
+     "type": "store",
+     "expression": "worried"
+    },
+    {
+     "text": "Leo walked past the locked hardware store and paused by the telephone pole where town announcements usually hang.",
+     "type": "medium",
+     "expression": "suspicious",
+     "character": "leo"
+    },
+    {
+     "text": "Pinned right in the center was a brand new flyer that definitely was not there an hour ago.",
+     "type": "poster",
+     "expression": "worried",
+     "prop_text": "LOST ITEM|SMALL BRASS BELL|REWARD"
+    },
+    {
+     "text": "It was printed on thick, heavy parchment paper with no ink stamp from the town hall.",
+     "type": "closeup",
+     "expression": "neutral",
+     "character": "leo"
+    },
+    {
+     "text": "The bold message at the top read 'LOST ITEM, SMALL BRASS BELL, REWARD'.",
+     "type": "poster",
+     "expression": "worried",
+     "prop_text": "LOST ITEM|SMALL BRASS BELL|REWARD"
+    },
+    {
+     "text": "Right underneath those words was an exact map coordinate pointing straight to the abandoned house sitting high upon the lonely hill.",
+     "type": "hill_house",
+     "expression": "worried"
+    },
+    {
+     "text": "Leo stared at the strange paper while a cold mist began to roll down from the timberline.",
+     "type": "closeup",
+     "expression": "scared",
+     "character": "leo"
+    },
+    {
+     "text": "Suddenly, a bright flash of light flickered from the dark windows of the hilltop house, pulsing three slow times in exact rhythm with the glass chime he had heard.",
+     "type": "hill_house",
+     "expression": "worried"
+    }
+   ]
+  },
+  {
+   "part": 2,
+   "title": "Martha's Inventory",
+   "hook_text": "PREVIOUSLY: LEO FOUND A STRANGE MAP ON A POSTER.",
+   "script": "The next morning, the town square felt far too quiet, as if everyone was holding their breath waiting for something to drop. Martha Gable was sweeping the wooden porch outside BARLOW'S SUNDRIES when Leo walked up with the mysterious flyer in his hand. She didn't look surprised to see it; in fact, her broom bristles scraped against the floorboards in a slow, nervous rhythm. Martha told him she had lived in Whisper Creek for forty years, and nobody by the name on the bottom of that poster had ever owned a house on the hill. She leaned on her broom handle and whispered that her grandfather's old ledger books listed every single metal object ever sold in this valley. Inside the dim hardware store, dust motes danced in the pale sunlight cutting through the dirty front windows. Martha pulled out a heavy leather book with yellowed pages and flipped backward to nineteen-fifty. Her weathered finger pointed to a handwritten entry near the bottom of the page, describing a custom-ordered glass bell with a hollow iron clapper. Next to the entry was a name written in bold red ink that matched the handwriting on the town posters. Martha looked up at Leo with wide eyes and said the person who bought that bell was never seen leaving the hill house.",
+   "caption": "Who bought the glass bell?",
+   "hashtags": "#mystery #creepy #storytime",
+   "shots": [
+    {
+     "text": "PREVIOUSLY: LEO FOUND A STRANGE MAP ON A POSTER.",
+     "type": "poster",
+     "expression": "worried",
+     "prop_text": "LOST ITEM|SMALL BRASS BELL|REWARD"
+    },
+    {
+     "text": "The next morning, the town square felt far too quiet, as if everyone was holding their breath waiting for something to drop.",
+     "type": "wide_street",
+     "expression": "worried"
+    },
+    {
+     "text": "Martha Gable was sweeping the wooden porch outside BARLOW'S SUNDRIES when Leo walked up with the mysterious flyer in his hand.",
+     "type": "two_shot",
+     "expression": "worried",
+     "character": "leo",
+     "character2": "martha",
+     "expression2": "neutral"
+    },
+    {
+     "text": "She didn't look surprised to see it; in fact, her broom bristles scraped against the floorboards in a slow, nervous rhythm.",
+     "type": "closeup",
+     "expression": "suspicious",
+     "character": "martha"
+    },
+    {
+     "text": "Martha told him she had lived in Whisper Creek for forty years, and nobody by the name on the bottom of that poster had ever owned a house on the hill.",
+     "type": "medium",
+     "expression": "worried",
+     "character": "martha"
+    },
+    {
+     "text": "She leaned on her broom handle and whispered that her grandfather's old ledger books listed every single metal object ever sold in this valley.",
+     "type": "store",
+     "expression": "worried"
+    },
+    {
+     "text": "Inside the dim hardware store, dust motes danced in the pale sunlight cutting through the dirty front windows.",
+     "type": "store",
+     "expression": "worried"
+    },
+    {
+     "text": "Martha pulled out a heavy leather book with yellowed pages and flipped backward to nineteen-fifty.",
+     "type": "closeup",
+     "expression": "worried",
+     "character": "martha"
+    },
+    {
+     "text": "Her weathered finger pointed to a handwritten entry near the bottom of the page, describing a custom-ordered glass bell with a hollow iron clapper.",
+     "type": "store",
+     "expression": "worried"
+    },
+    {
+     "text": "Next to the entry was a name written in bold red ink that matched the handwriting on the town posters.",
+     "type": "poster",
+     "expression": "worried",
+     "prop_text": "LOST ITEM|SMALL BRASS BELL|REWARD"
+    },
+    {
+     "text": "Martha looked up at Leo with wide eyes and said the person who bought that bell was never seen leaving the hill house.",
+     "type": "two_shot",
+     "expression": "shocked",
+     "character": "leo",
+     "character2": "martha",
+     "expression2": "scared"
+    }
+   ]
+  },
+  {
+   "part": 3,
+   "title": "Sam's Mailbox",
+   "hook_text": "PREVIOUSLY: THE LEDGER REVEALED A DARK HISTORY.",
+   "script": "Determined to find answers, Leo marched down to the local post office to check the delivery logs with Sam Briggs. Sam was sorting through a stack of yellow envelopes behind the counter, his hood pulled low over his forehead. When Leo slammed the poster down on the wooden desk, Sam didn't even flinch or look up from his work. Sam quietly explained that every week for the past thirty years, exactly one piece of mail arrived with no return address. The envelopes always contained a single pressed autumn leaf and a small scrap of paper with a time written on it. Sam pointed to the wall behind him where dozens of these tiny notes were pinned in a neat, looping circle. They all pointed to midnight at the base of the hill house crosswalk, right where the old cobblestones meet the dirt path. Sam reached under the desk and pulled out a heavy iron key that was freezing cold to the touch. He slid the key across the scarred wood toward Leo and muttered that the mailman who collected those letters vanished in nineteen-eighty. Before Leo could ask another question, the post office clock chimed three times, even though the hands were completely stuck at midnight.",
+   "caption": "Who is sending the letters?",
+   "hashtags": "#mystery #thriller #unsolved",
+   "shots": [
+    {
+     "text": "PREVIOUSLY: THE LEDGER REVEALED A DARK HISTORY.",
+     "type": "store",
+     "expression": "worried"
+    },
+    {
+     "text": "Determined to find answers, Leo marched down to the local post office to check the delivery logs with Sam Briggs.",
+     "type": "wide_street",
+     "expression": "worried"
+    },
+    {
+     "text": "Sam was sorting through a stack of yellow envelopes behind the counter, his hood pulled low over his forehead.",
+     "type": "closeup",
+     "expression": "neutral",
+     "character": "sam"
+    },
+    {
+     "text": "When Leo slammed the poster down on the wooden desk, Sam didn't even flinch or look up from his work.",
+     "type": "two_shot",
+     "expression": "angry",
+     "character": "leo",
+     "character2": "sam",
+     "expression2": "neutral"
+    },
+    {
+     "text": "Sam quietly explained that every week for the past thirty years, exactly one piece of mail arrived with no return address.",
+     "type": "medium",
+     "expression": "worried",
+     "character": "sam"
+    },
+    {
+     "text": "The envelopes always contained a single pressed autumn leaf and a small scrap of paper with a time written on it.",
+     "type": "poster",
+     "expression": "worried",
+     "prop_text": "LOST ITEM|SMALL BRASS BELL|REWARD"
+    },
+    {
+     "text": "Sam pointed to the wall behind him where dozens of these tiny notes were pinned in a neat, looping circle.",
+     "type": "store",
+     "expression": "worried"
+    },
+    {
+     "text": "They all pointed to midnight at the base of the hill house crosswalk, right where the old cobblestones meet the dirt path.",
+     "type": "hill_house",
+     "expression": "worried"
+    },
+    {
+     "text": "Sam reached under the desk and pulled out a heavy iron key that was freezing cold to the touch.",
+     "type": "closeup",
+     "expression": "suspicious",
+     "character": "sam"
+    },
+    {
+     "text": "He slid the key across the scarred wood toward Leo and muttered that the mailman who collected those letters vanished in nineteen-eighty.",
+     "type": "two_shot",
+     "expression": "worried",
+     "character": "leo",
+     "character2": "sam",
+     "expression2": "scared"
+    },
+    {
+     "text": "Before Leo could ask another question, the post office clock chimed three times, even though the hands were completely stuck at midnight.",
+     "type": "town_hall",
+     "expression": "worried"
+    }
+   ]
+  },
+  {
+   "part": 4,
+   "title": "The Climb Up",
+   "hook_text": "PREVIOUSLY: SAM HANDED OVER THE FROZEN KEY.",
+   "script": "Armed with Sam's iron key and the mysterious poster, Leo began the steep ascent toward the lonely house on the hill. The fog grew so thick he could barely see his own boots hitting the cracked stone pathway. Every few steps, he heard a faint metallic tinking sound echoing from the trees above him like tiny windchimes. He reached the rusted iron gate at the edge of the property, and it swung open by itself with a long, agonizing screech. The house loomed against the pale moonlight, its windows shattered and draped in thick webs of grey dust. Leo gripped the iron key tightly in his sweating palm as he climbed the rotting wooden steps of the front porch. The front door stood slightly ajar, glowing from within with a warm, steady amber light that spilled across the porch floorboards. He pushed the heavy door open and peered into the grand hallway, where dozens of glass bells hung from the ceiling on invisible threads. In the center of the room, standing beside a large grandfather clock, was a tall figure holding a final glass bell in its pale hands. The figure slowly turned its head toward the open doorway and beckoned Leo to step inside.",
+   "caption": "Would you go inside the house?",
+   "hashtags": "#mystery #spooky #whispercreek",
+   "shots": [
+    {
+     "text": "PREVIOUSLY: SAM HANDED OVER THE FROZEN KEY.",
+     "type": "closeup",
+     "expression": "neutral",
+     "character": "sam"
+    },
+    {
+     "text": "Armed with Sam's iron key and the mysterious poster, Leo began the steep ascent toward the lonely house on the hill.",
+     "type": "hill_house",
+     "expression": "worried"
+    },
+    {
+     "text": "The fog grew so thick he could barely see his own boots hitting the cracked stone pathway.",
+     "type": "closeup",
+     "expression": "worried",
+     "character": "leo"
+    },
+    {
+     "text": "Every few steps, he heard a faint metallic tinking sound echoing from the trees above him like tiny windchimes.",
+     "type": "hill_house",
+     "expression": "worried"
+    },
+    {
+     "text": "He reached the rusted iron gate at the edge of the property, and it swung open by itself with a long, agonizing screech.",
+     "type": "hill_house",
+     "expression": "worried"
+    },
+    {
+     "text": "The house loomed against the pale moonlight, its windows shattered and draped in thick webs of grey dust.",
+     "type": "hill_house",
+     "expression": "worried"
+    },
+    {
+     "text": "Leo gripped the iron key tightly in his sweating palm as he climbed the rotting wooden steps of the front porch.",
+     "type": "medium",
+     "expression": "scared",
+     "character": "leo"
+    },
+    {
+     "text": "The front door stood slightly ajar, glowing from within with a warm, steady amber light that spilled across the porch floorboards.",
+     "type": "hill_house",
+     "expression": "worried"
+    },
+    {
+     "text": "He pushed the heavy door open and peered into the grand hallway, where dozens of glass bells hung from the ceiling on invisible threads.",
+     "type": "closeup",
+     "expression": "shocked",
+     "character": "leo"
+    },
+    {
+     "text": "In the center of the room, standing beside a large grandfather clock, was a tall figure holding a final glass bell in its pale hands.",
+     "type": "medium",
+     "expression": "worried",
+     "character": "leo"
+    },
+    {
+     "text": "The figure slowly turned its head toward the open doorway and beckoned Leo to step inside.",
+     "type": "closeup",
+     "expression": "scared",
+     "character": "leo"
+    }
+   ]
+  },
+  {
+   "part": 5,
+   "title": "The Final Ring",
+   "hook_text": "PREVIOUSLY: LEO FOUND THE FIGURE INSIDE THE HOUSE.",
+   "script": "Leo stepped across the threshold, and the heavy oak door slammed shut behind him with a thunderous crash. The tall figure turned around completely, revealing a kind old face that Martha and Sam both recognized from old town photographs. It was the missing mailman from nineteen-eighty, looking not a single day older than the day he vanished. He smiled gently at Leo and placed the delicate glass bell down on a small wooden table near the stairs. He explained that every person who ever 'vanished' from Whisper Creek simply chose to stay here as the eternal caretaker of time. The posters weren't warnings or kidnappings at all; they were invitations sent to the one person in town brave enough to answer. The mailman handed Leo the final iron clapper and asked if he was ready to take over the morning delivery. Down below in the valley, the town square streetlamps flickered back on as the church bells chimed for dawn. Martha and Sam stood together on Main Street looking up at the hill, knowing exactly who would be printing next week's posters. In this town, the posters don't warn you about who is leaving—they tell you who is finally coming home.",
+   "caption": "Would you take the job?",
+   "hashtags": "#mysterysolved #storytime #whispercreek",
+   "shots": [
+    {
+     "text": "PREVIOUSLY: LEO FOUND THE FIGURE INSIDE THE HOUSE.",
+     "type": "hill_house",
+     "expression": "worried"
+    },
+    {
+     "text": "Leo stepped across the threshold, and the heavy oak door slammed shut behind him with a thunderous crash.",
+     "type": "closeup",
+     "expression": "shocked",
+     "character": "leo"
+    },
+    {
+     "text": "The tall figure turned around completely, revealing a kind old face that Martha and Sam both recognized from old town photographs.",
+     "type": "medium",
+     "expression": "neutral",
+     "character": "leo"
+    },
+    {
+     "text": "It was the missing mailman from nineteen-eighty, looking not a single day older than the day he vanished.",
+     "type": "closeup",
+     "expression": "worried",
+     "character": "leo"
+    },
+    {
+     "text": "He smiled gently at Leo and placed the delicate glass bell down on a small wooden table near the stairs.",
+     "type": "hill_house",
+     "expression": "worried"
+    },
+    {
+     "text": "He explained that every person who ever 'vanished' from Whisper Creek simply chose to stay here as the eternal caretaker of time.",
+     "type": "medium",
+     "expression": "neutral",
+     "character": "leo"
+    },
+    {
+     "text": "The posters weren't warnings or kidnappings at all; they were invitations sent to the one person in town brave enough to answer.",
+     "type": "poster",
+     "expression": "worried",
+     "prop_text": "LOST ITEM|SMALL BRASS BELL|REWARD"
+    },
+    {
+     "text": "The mailman handed Leo the final iron clapper and asked if he was ready to take over the morning delivery.",
+     "type": "two_shot",
+     "expression": "happy",
+     "character": "leo",
+     "character2": "sam",
+     "expression2": "neutral"
+    },
+    {
+     "text": "Down below in the valley, the town square streetlamps flickered back on as the church bells chimed for dawn.",
+     "type": "wide_street",
+     "expression": "worried"
+    },
+    {
+     "text": "Martha and Sam stood together on Main Street looking up at the hill, knowing exactly who would be printing next week's posters.",
+     "type": "two_shot",
+     "expression": "neutral",
+     "character": "martha",
+     "character2": "sam",
+     "expression2": "neutral"
+    },
+    {
+     "text": "In this town, the posters don't warn you about who is leaving—they tell you who is finally coming home.",
+     "type": "wide_street",
+     "expression": "worried"
+    }
+   ]
+  }
+ ]
+}
