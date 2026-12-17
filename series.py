@@ -154,7 +154,7 @@ def write_bible(used):
                 c[k] = d
         chars[cid] = c
     bible["characters"] = chars
-    bible["time"] = os.environ.get("SERIES_TIME") or "dusk"   # dusk looks best so far
+    bible["time"] = os.environ.get("SERIES_TIME") or "day"   # bright toy-town look
     parts = sorted(bible.get("parts", []), key=lambda p: p.get("part", 0))[:PARTS]
     if len(parts) < PARTS:
         raise RuntimeError(f"Gemini wrote only {len(parts)} parts")
