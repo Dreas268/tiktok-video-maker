@@ -1,0 +1,348 @@
+{
+ "title": "The Whispering Radios of Oakhaven",
+ "town": "Oakhaven",
+ "time": "day",
+ "store_name": "OAKHAVEN GENERAL",
+ "poster_text": "TUNE TO 88.5|AT MIDNIGHT|ALL RADIOS LIE",
+ "characters": {
+  "marla": {
+   "name": "Marla",
+   "role": "Librarian",
+   "skin": "#d8a47f",
+   "hair": "#2c221e",
+   "hair_style": "short",
+   "shirt": "#3d5a80",
+   "pants": "#293241",
+   "hood": false
+  },
+  "caleb": {
+   "name": "Caleb",
+   "role": "Electrician",
+   "skin": "#f2cc8f",
+   "hair": "#81b29a",
+   "hair_style": "messy",
+   "shirt": "#e07a5f",
+   "pants": "#3d405b",
+   "hood": false
+  },
+  "jules": {
+   "name": "Jules",
+   "role": "Diner Owner",
+   "skin": "#c68b59",
+   "hair": "#582f0e",
+   "hair_style": "curly",
+   "shirt": "#7f4f24",
+   "pants": "#3e1f0e",
+   "hood": true
+  }
+ },
+ "parts": [
+  {
+   "part": 1,
+   "title": "The Midnight Frequency",
+   "hook_text": "THE RADIOS IN OAKHAVEN TURNED ON ALONE.",
+   "script": "In the quiet logging town of Oakhaven, the analog radio on the diner counter crackled to life at precisely midnight, broadcasting nothing but the sound of deep, rhythmic breathing. No one in town owned a radio tuned to that static-filled frequency, yet every single speaker in every house began humming the exact same heavy, mechanical breath. Marla, the town librarian, found her grandfather's old wooden radio glowing with a faint orange vacuum tube light, even though it had been unplugged since the nineteen-seventies. She stared at the dial, watching it slowly slide all by itself from ninety-three point one to eighty-eight point five. Down on Main Street, the telephone poles hummed a matching vibration, making the stray cats scatter into the shadows of the general store. Caleb, the town electrician, rushed outside with his toolkit, thinking it was a massive transformer failure, but his truck's dashboard radio was already broadcasting the rhythmic breathing at maximum volume. He reached for the knob to shut it off, but his fingers froze when he heard a faint, digitized voice whispering his own home address through the static. Before he could pull the wires, every porch light on the street clicked off in unison, plunging Oakhaven into total darkness.",
+   "caption": "Would you unplug a radio whispering your address?",
+   "hashtags": "#mystery #oakhaven #storytime #creepy #town",
+   "shots": [
+    {
+     "text": "In the quiet logging town of Oakhaven, the analog radio on the diner counter crackled to life at precisely midnight, broadcasting nothing but the sound of deep, rhythmic breathing.",
+     "type": "wide_street",
+     "expression": "neutral"
+    },
+    {
+     "text": "No one in town owned a radio tuned to that static-filled frequency, yet every single speaker in every house began humming the exact same heavy, mechanical breath.",
+     "type": "store",
+     "expression": "neutral"
+    },
+    {
+     "text": "Marla, the town librarian, found her grandfather's old wooden radio glowing with a faint orange vacuum tube light, even though it had been unplugged since the nineteen-seventies.",
+     "type": "medium",
+     "expression": "shocked",
+     "character": "marla"
+    },
+    {
+     "text": "She stared at the dial, watching it slowly slide all by itself from ninety-three point one to eighty-eight point five.",
+     "type": "closeup",
+     "expression": "worried",
+     "character": "marla"
+    },
+    {
+     "text": "Down on Main Street, the telephone poles hummed a matching vibration, making the stray cats scatter into the shadows of the general store.",
+     "type": "wide_street",
+     "expression": "neutral"
+    },
+    {
+     "text": "Caleb, the town electrician, rushed outside with his toolkit, thinking it was a massive transformer failure, but his truck's dashboard radio was already broadcasting the rhythmic breathing at maximum volume.",
+     "type": "medium",
+     "expression": "scared",
+     "character": "caleb"
+    },
+    {
+     "text": "He reached for the knob to shut it off, but his fingers froze when he heard a faint, digitized voice whispering his own home address through the static.",
+     "type": "closeup",
+     "expression": "shocked",
+     "character": "caleb"
+    },
+    {
+     "text": "Before he could pull the wires, every porch light on the street clicked off in unison, plunging Oakhaven into total darkness.",
+     "type": "town_hall",
+     "expression": "neutral"
+    }
+   ]
+  },
+  {
+   "part": 2,
+   "title": "The Lonely House on the Hill",
+   "hook_text": "PREVIOUSLY: The town's radios turned on and whispered addresses in the dark.",
+   "script": "The next morning, strange paper flyers were pinned to every telephone pole from the crossroads to the town hall. Marla walked past the hardware store, her boots crunching on frost, and stopped dead in her tracks at the strange ink-stamped notice. The flyer featured three stark lines that seemed freshly mimeographed: Tune to 88.5, At Midnight, All Radios Lie. She looked up toward the lonely house on the hill, an abandoned Victorian property that had sat empty for thirty years since the previous owner vanished without a trace. A faint curl of grey smoke was suddenly rising from its rotting brick chimney, despite no one living there. Jules, who ran the diner, hurried over with a cup of hot black coffee, his hands trembling as he read the poster over Marla's shoulder. He told her that his diner's jukebox had played five minutes of static-laced breathing at dawn, and when he opened the coin slot, he found it completely packed with old copper keys instead of quarters. Together, they watched the lonely house on the hill through binoculars, spotting a tall silhouette moving slowly behind the dusty second-floor window. The figure was holding a vintage microphone, slowly tapping the metal casing in a steady, deliberate rhythm that matched the hum of the town's power lines.",
+   "caption": "Why is smoke coming from the abandoned house?",
+   "hashtags": "#mystery #smalltown #creepy #story #paranormal",
+   "shots": [
+    {
+     "text": "PREVIOUSLY: The town's radios turned on and whispered addresses in the dark.",
+     "type": "poster",
+     "expression": "worried",
+     "prop_text": "TUNE TO 88.5|AT MIDNIGHT|ALL RADIOS LIE"
+    },
+    {
+     "text": "The next morning, strange paper flyers were pinned to every telephone pole from the crossroads to the town hall.",
+     "type": "wide_street",
+     "expression": "neutral"
+    },
+    {
+     "text": "Marla walked past the hardware store, her boots crunching on frost, and stopped dead in her tracks at the strange ink-stamped notice.",
+     "type": "medium",
+     "expression": "shocked",
+     "character": "marla"
+    },
+    {
+     "text": "The flyer featured three stark lines that seemed freshly mimeographed: Tune to 88.5, At Midnight, All Radios Lie.",
+     "type": "poster",
+     "expression": "worried",
+     "prop_text": "TUNE TO 88.5|AT MIDNIGHT|ALL RADIOS LIE"
+    },
+    {
+     "text": "She looked up toward the lonely house on the hill, an abandoned Victorian property that had sat empty for thirty years since the previous owner vanished without a trace.",
+     "type": "hill_house",
+     "expression": "neutral"
+    },
+    {
+     "text": "A faint curl of grey smoke was suddenly rising from its rotting brick chimney, despite no one living there.",
+     "type": "hill_house",
+     "expression": "neutral"
+    },
+    {
+     "text": "Jules, who ran the diner, hurried over with a cup of hot black coffee, his hands trembling as he read the poster over Marla's shoulder.",
+     "type": "two_shot",
+     "expression": "worried",
+     "character": "jules",
+     "character2": "marla",
+     "expression2": "suspicious"
+    },
+    {
+     "text": "He told her that his diner's jukebox had played five minutes of static-laced breathing at dawn, and when he opened the coin slot, he found it completely packed with old copper keys instead of quarters.",
+     "type": "medium",
+     "expression": "scared",
+     "character": "jules"
+    },
+    {
+     "text": "Together, they watched the lonely house on the hill through binoculars, spotting a tall silhouette moving slowly behind the dusty second-floor window.",
+     "type": "hill_house",
+     "expression": "neutral"
+    },
+    {
+     "text": "The figure was holding a vintage microphone, slowly tapping the metal casing in a steady, deliberate rhythm that matched the hum of the town's power lines.",
+     "type": "closeup",
+     "expression": "worried",
+     "character": "marla"
+    }
+   ]
+  },
+  {
+   "part": 3,
+   "title": "Caleb's Discovery",
+   "hook_text": "PREVIOUSLY: A smoking chimney appeared at the abandoned house on the hill.",
+   "script": "Caleb spent the afternoon inside the central telephone exchange box behind the town hall, tracing the source of the persistent eight-eight-point-five megahertz signal. Inside the rusted steel cabinet, he found something impossible: a thick bundle of modern fiber-optic cables spliced directly into copper lines that had been dead since the nineteen-eighties. The spliced wires were warm to the touch, pulsing with a faint, gelatinous blue light that writhed under the heavy insulation. As he pulled his flashlight closer, he noticed small brass tags dangling from each wire, each one stamped with the name of a different Oakhaven resident. His own name was swinging from the thickest cable, right beside Marla's and Jules's. He tried to snip his line with insulated cutters, but the moment the metal teeth touched the copper, the entire switchboard began playing a looped audio recording of his own voice speaking words he had never said. The voice on the wire was describing his exact childhood memories, including details he had never told a single living soul. Outside the cabinet, the town's streetlights flickered from amber to a sickly violet hue, and the distant sound of heavy boots began crunching up the gravel path toward the exchange box.",
+   "caption": "Whose names are on the wires in the switchboard?",
+   "hashtags": "#mystery #creepypasta #secret #phones #oakhaven",
+   "shots": [
+    {
+     "text": "PREVIOUSLY: A smoking chimney appeared at the abandoned house on the hill.",
+     "type": "town_hall",
+     "expression": "neutral"
+    },
+    {
+     "text": "Caleb spent the afternoon inside the central telephone exchange box behind the town hall, tracing the source of the persistent eight-eight-point-five megahertz signal.",
+     "type": "town_hall",
+     "expression": "neutral"
+    },
+    {
+     "text": "Inside the rusted steel cabinet, he found something impossible: a thick bundle of modern fiber-optic cables spliced directly into copper lines that had been dead since the nineteen-eighties.",
+     "type": "closeup",
+     "expression": "shocked",
+     "character": "caleb"
+    },
+    {
+     "text": "The spliced wires were warm to the touch, pulsing with a faint, gelatinous blue light that writhed under the heavy insulation.",
+     "type": "closeup",
+     "expression": "worried",
+     "character": "caleb"
+    },
+    {
+     "text": "As he pulled his flashlight closer, he noticed small brass tags dangling from each wire, each one stamped with the name of a different Oakhaven resident.",
+     "type": "medium",
+     "expression": "suspicious",
+     "character": "caleb"
+    },
+    {
+     "text": "His own name was swinging from the thickest cable, right beside Marla's and Jules's.",
+     "type": "closeup",
+     "expression": "scared",
+     "character": "caleb"
+    },
+    {
+     "text": "He tried to snip his line with insulated cutters, but the moment the metal teeth touched the copper, the entire switchboard began playing a looped audio recording of his own voice speaking words he had never said.",
+     "type": "medium",
+     "expression": "shocked",
+     "character": "caleb"
+    },
+    {
+     "text": "The voice on the wire was describing his exact childhood memories, including details he had never told a single living soul.",
+     "type": "closeup",
+     "expression": "worried",
+     "character": "caleb"
+    },
+    {
+     "text": "Outside the cabinet, the town's streetlights flickered from amber to a sickly violet hue, and the distant sound of heavy boots began crunching up the gravel path toward the exchange box.",
+     "type": "wide_street",
+     "expression": "scared"
+    }
+   ]
+  },
+  {
+   "part": 4,
+   "title": "The Copper Keys",
+   "hook_text": "PREVIOUSLY: Caleb found his own name on a glowing wire in the exchange box.",
+   "script": "Before the footsteps reached the box, Caleb slipped away through the alley behind the hardware store, clutching the pocketful of copper keys Jules had given him. He met Marla and Jules by the crosswalk beneath the flickering violet streetlights, holding up the heavy keys for them to inspect under the dim neon sign of the diner. Marla turned one key over in her palm, noticing small numbers carved into the jagged bit: eight, eight, and five. The keys weren't for doors at all; they were tuning pins, the exact kind used inside vintage upright pianos and heavy radio transmitters to adjust the tension of internal steel coils. Jules pointed toward the lonely house on the hill, where the front door was now slowly swinging open into the freezing night air. A long trail of copper wire unspooled from the doorway, snaking down the hillside, across the empty street, and straight toward the sewer grate beneath their feet. As they watched in stunned silence, every house on Main Street simultaneously began broadcasting the same grating metallic screech through their open windows, blowing out every lightbulb on the block in a flash of white sparks.",
+   "caption": "What do the copper keys actually unlock?",
+   "hashtags": "#mystery #unsolved #scary #smalltown #detective",
+   "shots": [
+    {
+     "text": "PREVIOUSLY: Caleb found his own name on a glowing wire in the exchange box.",
+     "type": "wide_street",
+     "expression": "neutral"
+    },
+    {
+     "text": "Before the footsteps reached the box, Caleb slipped away through the alley behind the hardware store, clutching the pocketful of copper keys Jules had given him.",
+     "type": "store",
+     "expression": "scared"
+    },
+    {
+     "text": "He met Marla and Jules by the crosswalk beneath the flickering violet streetlights, holding up the heavy keys for them to inspect under the dim neon sign of the diner.",
+     "type": "two_shot",
+     "expression": "worried",
+     "character": "caleb",
+     "character2": "marla",
+     "expression2": "suspicious"
+    },
+    {
+     "text": "Marla turned one key over in her palm, noticing small numbers carved into the jagged bit: eight, eight, and five.",
+     "type": "closeup",
+     "expression": "shocked",
+     "character": "marla"
+    },
+    {
+     "text": "The keys weren't for doors at all; they were tuning pins, the exact kind used inside vintage upright pianos and heavy radio transmitters to adjust the tension of internal steel coils.",
+     "type": "medium",
+     "expression": "neutral",
+     "character": "marla"
+    },
+    {
+     "text": "Jules pointed toward the lonely house on the hill, where the front door was now slowly swinging open into the freezing night air.",
+     "type": "hill_house",
+     "expression": "shocked"
+    },
+    {
+     "text": "A long trail of copper wire unspooled from the doorway, snaking down the hillside, across the empty street, and straight toward the sewer grate beneath their feet.",
+     "type": "wide_street",
+     "expression": "worried"
+    },
+    {
+     "text": "As they watched in stunned silence, every house on Main Street simultaneously began broadcasting the same grating metallic screech through their open windows, blowing out every lightbulb on the block in a flash of white sparks.",
+     "type": "store",
+     "expression": "scared"
+    }
+   ]
+  },
+  {
+   "part": 5,
+   "title": "The Broadcast Complete",
+   "hook_text": "PREVIOUSLY: Copper wires snaked from the hill house down into the town sewers.",
+   "script": "Braving the dark, Marla, Caleb, and Jules followed the thick copper wire down the stone steps into the subterranean utility tunnel beneath the crosswalk. The air down below smelled of warm ozone and old dry leaves, and the walls were lined with hundreds of discarded analog radios, all tuned manually to eighty-eight point five. In the center of the damp chamber sat a towering wooden console wired directly into Oakhaven's entire plumbing and electrical grid. Resting on the console was a reel-to-reel tape player spinning furiously, broadcasting the town's collective voice outward into the night. But the voice wasn't recorded live; it was pieced together syllable by syllable from thirty years of phone calls made by everyone who had ever lived in Oakhaven. The missing people hadn't vanished at all; their memories and voices had been harvested by the machine to keep the town running on a continuous audio loop. Marla stepped up to the console, holding one of the copper keys, and slid it into the main relay slot to stop the tape. The screeching static instantly cut out, leaving the underground chamber in absolute, suffocating silence. As the red power light on the console finally blinked out for good, a single radio in the corner whispered in Marla's own voice: Thanks for listening.",
+   "caption": "Would you turn off the machine or let it keep talking?",
+   "hashtags": "#mysterysolved #ending #creepy #storytime #plot",
+   "shots": [
+    {
+     "text": "PREVIOUSLY: Copper wires snaked from the hill house down into the town sewers.",
+     "type": "wide_street",
+     "expression": "neutral"
+    },
+    {
+     "text": "Braving the dark, Marla, Caleb, and Jules followed the thick copper wire down the stone steps into the subterranean utility tunnel beneath the crosswalk.",
+     "type": "medium",
+     "expression": "scared",
+     "character": "marla"
+    },
+    {
+     "text": "The air down below smelled of warm ozone and old dry leaves, and the walls were lined with hundreds of discarded analog radios, all tuned manually to eighty-eight point five.",
+     "type": "medium",
+     "expression": "worried",
+     "character": "caleb"
+    },
+    {
+     "text": "In the center of the damp chamber sat a towering wooden console wired directly into Oakhaven's entire plumbing and electrical grid.",
+     "type": "medium",
+     "expression": "shocked",
+     "character": "jules"
+    },
+    {
+     "text": "Resting on the console was a reel-to-reel tape player spinning furiously, broadcasting the town's collective voice outward into the night.",
+     "type": "closeup",
+     "expression": "suspicious",
+     "character": "marla"
+    },
+    {
+     "text": "But the voice wasn't recorded live; it was pieced together syllable by syllable from thirty years of phone calls made by everyone who had ever lived in Oakhaven.",
+     "type": "closeup",
+     "expression": "shocked",
+     "character": "caleb"
+    },
+    {
+     "text": "The missing people hadn't vanished at all; their memories and voices had been harvested by the machine to keep the town running on a continuous audio loop.",
+     "type": "medium",
+     "expression": "scared",
+     "character": "jules"
+    },
+    {
+     "text": "Marla stepped up to the console, holding one of the copper keys, and slid it into the main relay slot to stop the tape.",
+     "type": "medium",
+     "expression": "neutral",
+     "character": "marla"
+    },
+    {
+     "text": "The screeching static instantly cut out, leaving the underground chamber in absolute, suffocating silence.",
+     "type": "closeup",
+     "expression": "blink",
+     "character": "marla"
+    },
+    {
+     "text": "As the red power light on the console finally blinked out for good, a single radio in the corner whispered in Marla's own voice: Thanks for listening.",
+     "type": "closeup",
+     "expression": "scared",
+     "character": "marla"
+    }
+   ]
+  }
+ ]
+}
