@@ -229,7 +229,22 @@
   "What 1979 song by The Sugarhill Gang was hip-hop's first Top 40 Billboard hit?",
   "Who co-founded the legendary label Def Jam Recordings with Russell Simmons?",
   "Who became the first hip-hop artist to win the Pulitzer Prize for Music in 2018?",
-  "Which album was the first hip-hop album to reach No. 1 on the Billboard 200?"
+  "Which album was the first hip-hop album to reach No. 1 on the Billboard 200?",
+  "Which planet is closest to the Sun?",
+  "Which planet is known as the Red Planet?",
+  "Which planet is the largest in our solar system?",
+  "Which planet has the most prominent ring system?",
+  "Which planet rotates on its side?",
+  "Which animal can breathe through its skin?",
+  "Which animal laughs when it is tickled?",
+  "Which animal has fingerprints almost identical to humans?",
+  "Which animal's heart is located in its head?",
+  "Which bird can fly backward?",
+  "Which part of an airplane provides lift?",
+  "What do the letters 'ATC' stand for in aviation?",
+  "Which major airport uses the code LAX?",
+  "What is the world's busiest airport by passenger traffic?",
+  "Which airport code belongs to Chicago O'Hare?"
  ],
  "topics": [
   "Minecraft",
@@ -279,6 +294,9 @@
   "Geography myths most people believe",
   "World's tallest, biggest and fastest things",
   "Netflix hit shows",
-  "Rap and hip-hop history (no lyrics)"
+  "Rap and hip-hop history (no lyrics)",
+  "Space and the planets",
+  "Animals with weird abilities",
+  "Planes and airports"
  ]
 }
