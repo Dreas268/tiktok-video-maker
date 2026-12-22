@@ -258,7 +258,21 @@
   "Who invented dynamite in 1867 and later funded the Nobel Prizes?",
   "Who discovered penicillin, the first modern antibiotic, in 1928?",
   "Who patented the first gas-powered automobile in 1886?",
-  "What everyday appliance was invented after radar melted a candy bar?"
+  "What everyday appliance was invented after radar melted a candy bar?",
+  "What color is traditionally worn by players in Test cricket?",
+  "Which Caribbean country is the birthplace of legend Sir Garfield Sobers?",
+  "How many players are on the field for one batting team at a time?",
+  "Which West Indian batsman famously hit 400 not out in a Test match?",
+  "In what year did the West Indies win their first Cricket World Cup?",
+  "In what year was Fortnite officially released?",
+  "What is the name of the currency used in Fortnite?",
+  "Which game engine was Fortnite originally built on?",
+  "What was the name of the very first map in Fortnite?",
+  "What is the capital of Japan?",
+  "What is the capital of Australia?",
+  "What is the capital of Canada?",
+  "What is the capital of Brazil?",
+  "What is the capital of New Zealand?"
  ],
  "topics": [
   "Minecraft",
@@ -314,6 +328,9 @@
   "Planes and airports",
   "Dinosaurs",
   "Cars and supercars",
-  "Inventions that changed the world"
+  "Inventions that changed the world",
+  "Cricket and the West Indies",
+  "Fortnite",
+  "World capitals"
  ]
 }
