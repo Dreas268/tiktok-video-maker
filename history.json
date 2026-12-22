@@ -272,7 +272,21 @@
   "What is the capital of Australia?",
   "What is the capital of Canada?",
   "What is the capital of Brazil?",
-  "What is the capital of New Zealand?"
+  "What is the capital of New Zealand?",
+  "What is the largest organ in the human body?",
+  "What is the smallest bone in the human body?",
+  "Which blood type is known as the universal red blood cell donor?",
+  "Which bone in the human body is not connected to any other bone?",
+  "Where in the human body is roughly 90% of serotonin produced?",
+  "Which European city is home to the ancient Colosseum?",
+  "Which country gifted the Statue of Liberty to the United States?",
+  "Which architect designed the iconic Sydney Opera House?",
+  "What is the official name of the tower commonly called Big Ben?",
+  "What is the name of the fictional state where GTA 6 is set?",
+  "Which major fictional city in GTA 6 is based on Miami?",
+  "Who is one of the two playable main protagonists in GTA 6?",
+  "Which game studio developed GTA 6?",
+  "In which calendar year was the first official trailer for GTA 6 released?"
  ],
  "topics": [
   "Minecraft",
@@ -331,6 +345,9 @@
   "Inventions that changed the world",
   "Cricket and the West Indies",
   "Fortnite",
-  "World capitals"
+  "World capitals",
+  "The human body",
+  "Famous landmarks",
+  "GTA 6"
  ]
 }
