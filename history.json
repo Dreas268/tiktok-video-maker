@@ -300,7 +300,22 @@
   "In what year was the original PlayStation released in Japan?",
   "What was the codename of the original PlayStation during development?",
   "Which console is the best-selling video game console of all time?",
-  "What storage format did the very first PlayStation use for games?"
+  "What storage format did the very first PlayStation use for games?",
+  "Which sci-fi franchise made the quote 'May the Force be with you' iconic?",
+  "Which 1939 classic features the famous line: 'There's no place like home'?",
+  "In 'Forrest Gump', what did Forrest's mama always say that life was like?",
+  "In 'Jaws', what does Brody famously say after first seeing the massive shark?",
+  "In 'The Empire Strikes Back', what does Darth Vader actually say to Luke?",
+  "Which country has won the most overall Olympic gold medals?",
+  "Which athlete holds the record for the most Olympic gold medals?",
+  "In which city were the 2008 Summer Olympic Games held?",
+  "What do the five interlocking rings on the Olympic flag represent?",
+  "Which sport was dropped after 1924 and returned nearly a century later?",
+  "Which title is the best-selling video game of all time?",
+  "Which game hit $1 billion in sales in just three days?",
+  "Which character holds the record for most game appearances?",
+  "Which game holds the record for the longest cutscene?",
+  "Which video game was the first to be played in outer space?"
  ],
  "topics": [
   "Minecraft",
@@ -365,6 +380,9 @@
   "GTA 6",
   "Sharks and ocean creatures",
   "Call of Duty",
-  "PlayStation history"
+  "PlayStation history",
+  "Famous movie quotes",
+  "Olympic Games records",
+  "Video game world records"
  ]
 }
