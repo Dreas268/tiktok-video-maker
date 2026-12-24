@@ -329,7 +329,17 @@
   "What is the name of Thor's magical hammer?",
   "What metal is bonded to Wolverine's skeleton?",
   "What is the real name of the Black Panther?",
-  "What is the name of the AI in Tony Stark's first suits?"
+  "What is the name of the AI in Tony Stark's first suits?",
+  "What is the name of the official Roblox virtual currency?",
+  "In what year was Roblox officially released to the public?",
+  "What was the original name of Roblox before it launched?",
+  "What was the name of the old currency retired in 2016?",
+  "Which programming language is used for Roblox scripting?",
+  "What is the name of the default male player character?",
+  "Which mob drops gunpowder when defeated?",
+  "What fuel is required to activate a Nether Portal?",
+  "In what year was the official full release of Minecraft?",
+  "What was Minecraft originally named by Notch?"
  ],
  "topics": [
   "Minecraft",
@@ -400,6 +410,8 @@
   "Video game world records",
   "Fast food chains history",
   "Money and currencies of the world",
-  "Marvel movies"
+  "Marvel movies",
+  "Roblox",
+  "Minecraft"
  ]
 }
