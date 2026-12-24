@@ -315,7 +315,21 @@
   "Which game hit $1 billion in sales in just three days?",
   "Which character holds the record for most game appearances?",
   "Which game holds the record for the longest cutscene?",
-  "Which video game was the first to be played in outer space?"
+  "Which video game was the first to be played in outer space?",
+  "In what year did the very first McDonald's restaurant open?",
+  "Which fast food chain introduced the iconic 'Bucket' of chicken?",
+  "What was Wendy's original founding city?",
+  "Which chain originally opened under the name 'TacTio' before renaming?",
+  "What was the original name of Burger King when it started in 1953?",
+  "What is the official currency of the United States?",
+  "What currency is used in Japan?",
+  "Which currency is used across most of the European Union?",
+  "What is the official currency of the United Kingdom?",
+  "What is the official currency of Switzerland?",
+  "What is the name of Thor's magical hammer?",
+  "What metal is bonded to Wolverine's skeleton?",
+  "What is the real name of the Black Panther?",
+  "What is the name of the AI in Tony Stark's first suits?"
  ],
  "topics": [
   "Minecraft",
@@ -383,6 +397,9 @@
   "PlayStation history",
   "Famous movie quotes",
   "Olympic Games records",
-  "Video game world records"
+  "Video game world records",
+  "Fast food chains history",
+  "Money and currencies of the world",
+  "Marvel movies"
  ]
 }
