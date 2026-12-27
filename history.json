@@ -406,7 +406,17 @@
   "What is the largest planet in our solar system?",
   "Which planet is known as the Red Planet?",
   "Which planet has the most prominent ring system?",
-  "Which planet rotates on its side?"
+  "Which planet rotates on its side?",
+  "What kind of fish is Nemo in Finding Nemo?",
+  "Who is Andy's toy-destroying neighbor in Toy Story?",
+  "What is the name of Rapunzel's pet chameleon in Tangled?",
+  "Which Disney princess has a visible tattoo?",
+  "Which was the first Pixar film rated PG in the US?",
+  "What do the letters 'ICAO' stand for in aviation?",
+  "Which major airport uses the three-letter code LAX?",
+  "What is the world's busiest airport by passenger traffic?",
+  "Which aircraft is known by the nickname 'Superjumbo'?",
+  "What is the code for the world's northernmost commercial airport?"
  ],
  "topics": [
   "Minecraft",
@@ -493,6 +503,8 @@
   "Rap and hip-hop history (no lyrics)",
   "Dinosaurs",
   "Animals with weird abilities",
-  "Space and the planets"
+  "Space and the planets",
+  "Disney and Pixar movies",
+  "Planes and airports"
  ]
 }
