@@ -416,7 +416,21 @@
   "Which major airport uses the three-letter code LAX?",
   "What is the world's busiest airport by passenger traffic?",
   "Which aircraft is known by the nickname 'Superjumbo'?",
-  "What is the code for the world's northernmost commercial airport?"
+  "What is the code for the world's northernmost commercial airport?",
+  "Which country is famous for inventing sushi?",
+  "Which country is the birthplace of tacos?",
+  "Which country is known for traditional moussaka?",
+  "Which country serves traditional Pad Thai?",
+  "Which country is the true origin of poutine?",
+  "Which river was the lifeblood of Ancient Egypt?",
+  "What writing system did Ancient Egyptians use?",
+  "Which structure was built as a tomb for Pharaoh Khufu?",
+  "Who was the famous last active ruler of Ptolemaic Egypt?",
+  "What material did Ancient Egyptians use to write on scrolls?",
+  "What is the West Indies cricket team also known as?",
+  "Who holds the record for the highest individual Test score?",
+  "In which decade did the West Indies win the first two World Cups?",
+  "Who was the first West Indian to take 500 Test wickets?"
  ],
  "topics": [
   "Minecraft",
@@ -505,6 +519,9 @@
   "Animals with weird abilities",
   "Space and the planets",
   "Disney and Pixar movies",
-  "Planes and airports"
+  "Planes and airports",
+  "Guess the country by its food",
+  "Ancient Egypt",
+  "Cricket and the West Indies"
  ]
 }
