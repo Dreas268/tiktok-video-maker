@@ -430,7 +430,21 @@
   "What is the West Indies cricket team also known as?",
   "Who holds the record for the highest individual Test score?",
   "In which decade did the West Indies win the first two World Cups?",
-  "Who was the first West Indian to take 500 Test wickets?"
+  "Who was the first West Indian to take 500 Test wickets?",
+  "Which brand manufactures the iconic 911 sports car?",
+  "Which Italian supercar maker features a prancing horse logo?",
+  "What fuel power source does a Tesla Model S use?",
+  "Which brand produces the Veyron and Chiron hypercars?",
+  "Which supercar maker has a badge featuring a bull?",
+  "Which country gifted the Statue of Liberty to the US?",
+  "In which country are the ancient ruins of Machu Picchu?",
+  "In which Indian city is the iconic Taj Mahal located?",
+  "Who designed the iconic Sydney Opera House?",
+  "What does the nickname 'Big Ben' strictly refer to?",
+  "What is the capital city of Japan?",
+  "What is the capital city of Brazil?",
+  "What is the capital city of Canada?",
+  "What is the capital city of New Zealand?"
  ],
  "topics": [
   "Minecraft",
@@ -522,6 +536,9 @@
   "Planes and airports",
   "Guess the country by its food",
   "Ancient Egypt",
-  "Cricket and the West Indies"
+  "Cricket and the West Indies",
+  "Cars and supercars",
+  "Famous landmarks",
+  "World capitals"
  ]
 }
