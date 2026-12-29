@@ -444,7 +444,22 @@
   "What is the capital city of Japan?",
   "What is the capital city of Brazil?",
   "What is the capital city of Canada?",
-  "What is the capital city of New Zealand?"
+  "What is the capital city of New Zealand?",
+  "Which organ is the largest in the human body?",
+  "What is the hardest substance in the human body?",
+  "In which organ are red blood cells produced?",
+  "Which blood type is known as the universal donor?",
+  "Which bone is the longest in the human body?",
+  "Which country is the largest in area in Africa?",
+  "Which direction does the Nile River flow?",
+  "What is the capital city of Australia?",
+  "Which US state is the furthest west?",
+  "Tropic of Cancer passes through which North American country?",
+  "What was the original PlayStation's release year in Japan?",
+  "Which company originally partnered with Sony to make a CD console?",
+  "Which console is the best-selling video game console of all time?",
+  "What storage medium did the original PlayStation use for games?",
+  "Which game was the best-selling title on the original PlayStation?"
  ],
  "topics": [
   "Minecraft",
@@ -539,6 +554,9 @@
   "Cricket and the West Indies",
   "Cars and supercars",
   "Famous landmarks",
-  "World capitals"
+  "World capitals",
+  "The human body",
+  "Geography myths most people believe",
+  "PlayStation history"
  ]
 }
