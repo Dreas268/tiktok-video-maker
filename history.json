@@ -489,7 +489,21 @@
   "What is the name of the male co-protagonist?",
   "Which city in Leonida serves as the main setting?",
   "Which video game company developed GTA 6?",
-  "In which calendar year was the first GTA 6 trailer released?"
+  "In which calendar year was the first GTA 6 trailer released?",
+  "Who is credited with inventing the telephone in 1876?",
+  "Who discovered the antibiotic penicillin in 1928?",
+  "Who introduced the movable-type printing press to Europe?",
+  "Who invented the World Wide Web in 1989 while at CERN?",
+  "Who patented the first modern petrol-powered car in 1886?",
+  "Which team did Michael Jordan spend most of his career with?",
+  "Which player holds the record for most career points in the NBA?",
+  "Which legendary center was famous for his unstoppable skyhook?",
+  "Who holds the record for the most points in a single NBA game?",
+  "What tool is best for mining stone?",
+  "Which mob explodes when it gets close to you?",
+  "What is the primary material used to build portals to the Nether?",
+  "Which dimension is home to the Ender Dragon?",
+  "What was Minecraft's original development codename?"
  ],
  "topics": [
   "Minecraft",
@@ -593,6 +607,9 @@
   "GTA 5 and GTA Online",
   "Fortnite",
   "Famous movie quotes",
-  "GTA 6"
+  "GTA 6",
+  "Inventions that changed the world",
+  "NBA basketball legends",
+  "Minecraft"
  ]
 }
